@@ -44,4 +44,4 @@ Status: `[ ]` todo · `[~]` in progress · `[x]` done
 ## Later / ideas
 - [ ] Optimize assets (Astro `<Image>`, trim the unused `-p-*` responsive variants)
 - [ ] Contact + newsletter form backend (Webflow forms only submit on Webflow hosting)
-- [ ] Deploy target
+- [x] Demo deploy on Vercel: https://aurelia-astro.vercel.app (project `aurelia-astro`, team "Nico's projects"); every push to `main` deploys

@@ -19,6 +19,12 @@ The design comes from the Webflow export in `aurelia-dental.webflow/`.
 - Commands: `npm run dev`, `npm run build`, `npm run preview`
 - Run the dev server in the background: `astro dev --background` (`astro dev stop|status|logs`)
 
+## Deploy
+
+- Vercel project `aurelia-astro` linked to github.com/mavpy/aurelia-astro (public repo; the Hobby plan can't link private org repos)
+- Every push to `main` deploys to production: https://aurelia-astro.vercel.app
+- Team-scoped `*-nicos-projects-*.vercel.app` URLs sit behind Vercel login; share the short domain
+
 ## Structure
 
 ```text
