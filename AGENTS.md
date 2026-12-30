@@ -1,0 +1,52 @@
+# AGENTS.md
+
+Aurelia Dental: a marketing site for a premium dental clinic in Antalya, built with Astro.
+The design comes from the Webflow export in `aurelia-dental.webflow/`.
+
+## Rules
+
+- Work in steps. Finish one step from `TASKS.md`, update it, then **ask the user before starting the next step**.
+- `aurelia-dental.webflow/` is the **read-only design source**. Copy from it and never edit it.
+- Keep it simple: static output, no UI framework (React and so on) unless a task needs one.
+- Keep the Webflow class names and markup when porting, so the original CSS keeps working.
+- Update `TASKS.md` when a task is done or new work turns up.
+
+## Stack
+
+- Astro (static output), Node >= 22
+- Commands: `npm run dev`, `npm run build`, `npm run preview`
+- Run the dev server in the background: `astro dev --background` (`astro dev stop|status|logs`)
+
+## Structure
+
+```text
+src/pages/          routes (one .astro file per page)
+src/layouts/        shared <head>, scripts, nav/footer   (planned)
+src/components/     reusable sections                    (planned)
+public/             static assets served as-is (css, js, images, fonts, videos)
+aurelia-dental.webflow/  original Webflow export (reference only)
+```
+
+## Webflow export notes
+
+- Pages: index, about, services, detail_services, dentist, detail_dentist, blog, detail_post,
+  faq, contact-us, 401, 404, utility-pages/* (privacy, terms, licenses, style-guide, instructions).
+  Skip `home-old.html` and `home---test.html`.
+- CSS: `css/normalize.css`, `css/webflow.css`, `css/aurelia-dental.webflow.css`
+- JS: jQuery 3.5.1 (CDN), `js/webflow.js` (interactions), GSAP 3.15 + ScrollTrigger + SplitText (CDN), Lenis (CDN)
+- `webflow.js` needs the `data-wf-page` / `data-wf-site` attributes on `<html>` for interactions to work.
+- Fonts: Bricolage Grotesque, Inter, Manrope, Playfair Display (local files in `fonts/`)
+- Assets: about 77 MB (images in avif/webp, hero videos in mp4/webm, a Lottie nav menu in `documents/`)
+- `detail_*` pages are Webflow CMS templates. Plan: Astro content collections.
+
+## Planned features
+
+- Ukrainian language (Astro i18n routing, `/uk/...`)
+- Calendly booking embed (maybe)
+
+## Docs
+
+- <https://docs.astro.build>
+- Routing: <https://docs.astro.build/en/guides/routing/>
+- Content collections: <https://docs.astro.build/en/guides/content-collections/>
+- i18n: <https://docs.astro.build/en/guides/internationalization/>
