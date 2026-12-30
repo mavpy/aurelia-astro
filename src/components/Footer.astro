@@ -1,0 +1,119 @@
+---
+// ponytail: Webflow forms need Webflow hosting; these won't submit until a form backend exists (see TASKS.md)
+const wfPage = '69e60719e4afd646ee26a11e';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const current = (href: string) => (path === href ? 'page' : undefined);
+---
+<div class="footer">
+      <section class="section cc-footer">
+        <div class="container cc-footer">
+          <div class="grid-cols cc-footer">
+            <div class="column-left cc-gap-32">
+              <a href="/" aria-current={current("/")} class:list={["u-link cc-footer w-inline-block", { "w--current": current("/") }]}><img src="/images/Frame-16.svg" loading="lazy" width="173" height="56" alt="" class="image cc-footer-logo"></a>
+              <link rel="prefetch" href="/">
+              <div class="contacts-wrapper">
+                <a href="tel:+359887241592" class="u-link cc-footer cc-top-32 w-inline-block">
+                  <div class="text-lg cc-u-text-surface cc-font-weight-600"> +90 242 724 1592</div>
+                </a>
+                <div class="text-wrapper">
+                  <div class="text-sm cc-u-text-surface">Konyaaltı Cad. No:23, Muratpaşa, 07050 Antalya, Türkiye</div>
+                </div>
+                <div class="text-wrapper">
+                  <div class="text-sm cc-u-text-surface">Mon - Fri, 7am - 6pm</div>
+                </div>
+                <a href="mailto:aurelia@gmail.com?subject=Mail%20from%20Aurelia" class="u-link cc-footer cc-top-40 w-inline-block">
+                  <div class="text-lg cc-u-text-surface cc-font-weight-600">aurelia@gmail.com</div>
+                </a>
+              </div>
+            </div>
+            <div class="grid-cols cc-max-600 cc-gap-40">
+              <div class="header-col none">
+                <div class="text-wrapper none">
+                  <div class="text-xl cc-u-text-surface">Subscribe to Newsletter<br></div>
+                </div>
+                <div class="form-wrapper cc-top-12 w-form">
+                  <form id="email-form-2" name="email-form-2" data-name="Email Form 2" method="get" class="form cc-gap-16" data-wf-page-id={wfPage} data-wf-element-id="362d1a35-408d-aad2-d0dd-284f28055ca4"><input class="input-field cc-footer w-input" maxlength="256" name="email-2" data-name="Email 2" placeholder="Enter your email" type="email" id="email-2" required=""><input type="submit" data-wait="Please wait..." class="form_button cc-footer w-button" value="Subscribe"></form>
+                  <div class="success-message w-form-done">
+                    <div>Thank you! Your submission has been received!</div>
+                  </div>
+                  <div class="error-message w-form-fail">
+                    <div>Oops! Something went wrong while submitting the form.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="content-col">
+                <ul role="list" class="footer_list">
+                  <li class="footer_list_item">
+                    <a href="/" aria-current={current("/")} class:list={["u-link cc-footer-link w-inline-block", { "w--current": current("/") }]}>
+                      <div>Home</div>
+                    </a>
+                    <link rel="prefetch" href="/">
+                  </li>
+                  <li class="footer_list_item">
+                    <a href="/contact-us" aria-current={current("/contact-us")} class:list={["u-link cc-footer-link w-inline-block", { "w--current": current("/contact-us") }]}>
+                      <div>Contact Us</div>
+                    </a>
+                    <link rel="prefetch" href="/contact-us">
+                  </li>
+                  <li id="w-node-ed05d234-ed67-8843-a58d-17da1df7ceea-28055c8d" class="footer_list_item">
+                    <a href="/about" aria-current={current("/about")} class:list={["u-link cc-footer-link w-inline-block", { "w--current": current("/about") }]}>
+                      <div>About</div>
+                    </a>
+                    <link rel="prefetch" href="/about">
+                  </li>
+                  <li id="w-node-_8cad4936-0831-cfdc-d75b-6e13a9ed7a51-28055c8d" class="footer_list_item">
+                    <a href="/faq" aria-current={current("/faq")} class:list={["u-link cc-footer-link w-inline-block", { "w--current": current("/faq") }]}>
+                      <div>Faq</div>
+                    </a>
+                    <link rel="prefetch" href="/faq">
+                  </li>
+                  <li id="w-node-_063991f9-6d68-bc06-5ef2-ca3d87e751fe-28055c8d" class="footer_list_item">
+                    <a href="/dentist" aria-current={current("/dentist")} class:list={["u-link cc-footer-link w-inline-block", { "w--current": current("/dentist") }]}>
+                      <div>Team</div>
+                    </a>
+                    <link rel="prefetch" href="/dentist">
+                  </li>
+                  <li class="footer_list_item">
+                    <a href="/utility-pages/terms-conditions" aria-current={current("/utility-pages/terms-conditions")} class:list={["u-link cc-footer-link w-inline-block", { "w--current": current("/utility-pages/terms-conditions") }]}>
+                      <div>Terms</div>
+                    </a>
+                    <link rel="prefetch" href="/utility-pages/terms-conditions">
+                  </li>
+                  <li id="w-node-bb4e3adc-6311-3b9e-3ebb-65934b859088-28055c8d" class="footer_list_item">
+                    <a href="/services" aria-current={current("/services")} class:list={["u-link cc-footer-link w-inline-block", { "w--current": current("/services") }]}>
+                      <div>Services</div>
+                    </a>
+                    <link rel="prefetch" href="/services">
+                  </li>
+                  <li class="footer_list_item">
+                    <a href="/utility-pages/privacy-policy" aria-current={current("/utility-pages/privacy-policy")} class:list={["u-link cc-footer-link w-inline-block", { "w--current": current("/utility-pages/privacy-policy") }]}>
+                      <div>Privacy Policy</div>
+                    </a>
+                    <link rel="prefetch" href="/utility-pages/privacy-policy">
+                  </li>
+                  <li id="w-node-_3effb187-0dd9-c2fa-6b33-ebce52547f36-28055c8d" class="footer_list_item">
+                    <a href="/blog" aria-current={current("/blog")} class:list={["u-link cc-footer-link w-inline-block", { "w--current": current("/blog") }]}>
+                      <div>Journal</div>
+                    </a>
+                    <link rel="prefetch" href="/blog">
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="title-wrapper cc-footer-text">
+            <div class="footer-text">AURELIA</div>
+          </div>
+          <div class="under-footer">
+            <div class="company-wrapp">
+              <p class="copywright">© 2026 Aurelia Dental Clinic. All rights reserved.</p>
+            </div>
+            <div class="footer-text-wrapp">
+              <div class="footer-copyright-text">Designed by </div>
+              <a href="https://www.instagram.com/website_therapist/" class="link-footer">Serhii Yeldynov</a>
+              <div class="footer-copyright-text">  &amp; MAVPY</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>

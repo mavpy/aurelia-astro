@@ -8,7 +8,9 @@ The design comes from the Webflow export in `aurelia-dental.webflow/`.
 - Work in steps. Finish one step from `TASKS.md`, update it, then **ask the user before starting the next step**.
 - `aurelia-dental.webflow/` is the **read-only design source**. Copy from it and never edit it.
 - Keep it simple: static output, no UI framework (React and so on) unless a task needs one.
-- Keep the Webflow class names and markup when porting, so the original CSS keeps working.
+- Keep the Webflow class names, `data-w-id` and other `data-*` attributes: `webflow.js` interactions depend on them.
+- Every page passes its Webflow page id as `wfPage` to `Base`, which interactions also need.
+- Webflow markup may contain `{` or `}`: escape them in `.astro` files. Inline scripts and styles need `is:inline`.
 - Update `TASKS.md` when a task is done or new work turns up.
 
 ## Stack
@@ -21,8 +23,8 @@ The design comes from the Webflow export in `aurelia-dental.webflow/`.
 
 ```text
 src/pages/          routes (one .astro file per page)
-src/layouts/        shared <head>, scripts, nav/footer   (planned)
-src/components/     reusable sections                    (planned)
+src/layouts/Base.astro     <head>, meta, Webflow attrs, scripts (props: title, description, wfPage, bodyClass)
+src/components/     Nav.astro (variant base|transparent), Footer.astro
 public/             static assets served as-is (css, js, images, fonts, videos)
 aurelia-dental.webflow/  original Webflow export (reference only)
 ```

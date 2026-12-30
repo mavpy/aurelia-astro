@@ -1,0 +1,69 @@
+---
+interface Props { variant?: 'base' | 'transparent' }
+const { variant = 'base' } = Astro.props;
+const v = variant === 'transparent' ? ' w-variant-dd22d5e1-8d79-8c0b-41c6-8859643166b6' : '';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const current = (href: string) => (path === href ? 'page' : undefined);
+---
+<div data-wf--navigation--variant={variant} class={`navigation${v}`}>
+      <div data-w-id="7efd2439-2911-0ebb-9b52-6ecee3ff0206" data-animation="default" data-collapse="medium" data-duration="400" data-easing="ease-in-out-quad" data-easing2="ease-in-out-quad" role="banner" class="navbar w-nav">
+        <div class="container cc-nav">
+          <div class="nav-wrapper">
+            <a href="/" aria-current={current("/")} class:list={["u-link cc-nav-logo w-nav-brand", v, { "w--current": current("/") }]}><img src="/images/Frame-15.svg" loading="lazy" width="118" height="37" alt="" class={`image cc-nav-logo-black${v}`}></a>
+            <div class="right-part">
+              <nav role="navigation" class="nav-menu w-nav-menu">
+                <ul role="list" class={`nav-list${v}`}>
+                  <li class="nav-list-item">
+                    <a href="/" aria-current={current("/")} class:list={["u-link cc-nav-link w-inline-block", { "w--current": current("/") }]}>
+                      <div>Home</div>
+                    </a>
+                    <link rel="prefetch" href="/">
+                  </li>
+                  <li class="nav-list-item">
+                    <a href="/about" aria-current={current("/about")} class:list={["u-link cc-nav-link w-inline-block", { "w--current": current("/about") }]}>
+                      <div>About</div>
+                    </a>
+                    <link rel="prefetch" href="/about">
+                  </li>
+                  <li class="nav-list-item">
+                    <a href="/dentist" aria-current={current("/dentist")} class:list={["u-link cc-nav-link w-inline-block", { "w--current": current("/dentist") }]}>
+                      <div>Team</div>
+                    </a>
+                    <link rel="prefetch" href="/dentist">
+                  </li>
+                  <li class="nav-list-item">
+                    <a href="/services" aria-current={current("/services")} class:list={["u-link cc-nav-link w-inline-block", { "w--current": current("/services") }]}>
+                      <div>Services</div>
+                    </a>
+                    <link rel="prefetch" href="/services">
+                  </li>
+                  <li class="nav-list-item">
+                    <a href="/blog" aria-current={current("/blog")} class:list={["u-link cc-nav-link w-inline-block", { "w--current": current("/blog") }]}>
+                      <div>Journal</div>
+                    </a>
+                    <link rel="prefetch" href="/blog">
+                  </li>
+                </ul>
+                <div class="nav-mobile">
+                  <a data-wf--button--variant="parimary" href="/contact-us" aria-current={current("/contact-us")} class:list={["button w-inline-block", { "w--current": current("/contact-us") }]}>
+                    <div class="button-text">Contact us</div>
+                    <div class="button-box"></div>
+                  </a>
+                  <link rel="prefetch" href="/contact-us">
+                </div>
+              </nav>
+              <div class="nav-right">
+                <a data-wf--button--variant="parimary" href="/contact-us" aria-current={current("/contact-us")} class:list={["button w-inline-block", { "w--current": current("/contact-us") }]}>
+                  <div class="button-text">Contact us</div>
+                  <div class="button-box"></div>
+                </a>
+                <link rel="prefetch" href="/contact-us">
+              </div>
+            </div>
+            <div class="nav-menu-button w-nav-button">
+              <div data-is-ix2-target="1" class="nav-icon" data-w-id="83493424-f5bc-fba2-2e2b-6caa4243302d" data-animation-type="lottie" data-src="/documents/Nav-Menu.lottie" data-loop="0" data-direction="1" data-autoplay="0" data-renderer="svg" data-default-duration="1.6166666666666667" data-duration="0" data-loading="eager" data-ix2-initial-state="0"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
