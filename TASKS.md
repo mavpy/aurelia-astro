@@ -33,10 +33,20 @@ Status: `[ ]` todo · `[~]` in progress · `[x]` done
 - [ ] Home page App Store and Google Play buttons point to placeholder appstore.com / playstore.com: remove them, or add the real app links
 - [ ] Dentist social links are generic placeholders (facebook.com/, linkedin.com/, instagram.com/)
 - [ ] Content typos from the CMS, e.g. "ceramicveneers", "braces,predictable", "6months"
+- [ ] Native-speaker review of the Ukrainian and Turkish texts, medical wording above all
+- [ ] Legal check of the Turkish pages: testimonials, prices, warranties and success rates may be restricted in Turkish health advertising
+- [ ] FAQ page: three "General" answers don't match their questions (whitening safety, bad breath, children's first visit), in every language
+- [ ] A testimonial mentions "Dr.Ivanova", who is not on the team (the translations just say "the doctor")
+- [ ] Home page has a hidden contact block with a fake address ("456 Maplwn, California, USA")
 
-## Step 3: Ukrainian language
-- [ ] Astro i18n config (en default, uk)
-- [ ] Translation strings and a language switcher
+## Step 3: Ukrainian and Turkish languages ✅
+- [x] Astro i18n config: en (default, no prefix), uk (`/uk/...`), tr (`/tr/...`)
+- [x] Localized routes for all pages (`src/pages/[...lang]/`), internal links keep the language
+- [x] UI and page strings translated (`src/i18n/uk.json`, `tr.json`, keyed by the English text)
+- [x] Content collections translated (`src/content/<collection>/{uk,tr}/`): services, dentists, posts
+- [x] Language switcher in the nav, `<html lang>`, hreflang links (active once `site` is set)
+- [x] Fonts cover Cyrillic and Turkish letters (Turkish headings use full capitals: the small-caps font lacks `ı`)
+- English only for now: Privacy Policy, Terms and the other utility pages (waiting for the legal review), the 404 page, JSON-LD on the home page
 
 ## Step 4: Booking (optional)
 - [ ] Calendly embed on the contact/booking page

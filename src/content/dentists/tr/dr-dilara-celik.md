@@ -1,0 +1,6 @@
+---
+role: "Çocuk Diş Hekimi | Çocuk Bakımı"
+intro: "Yeni nesle sağlıklı gülüşler ve alışkanlıklar kazandıran, şefkatli çocuk diş hekimi."
+---
+
+<h2>Dr. Dilara Çelik Hakkında</h2><p>‍</p><p>Dr. Dilara Çelik, tedavi ettiği her çocuğun ilk diş hekimi deneyiminin olumlu olmasını tutkuyla önemser. Çocukluktaki ziyaretlerin, kişinin diş sağlığına bakışını ömür boyu şekillendirdiğini bilir. Muayenehanesi eğlence, eğitim ve nazik bakımın bir arada olduğu bir yerdir; küçük hastalarını rahatlatmak için çocuk dostu bir dil ve “anlat-göster-uygula” tekniklerini kullanır. Çürük tedavisinin ötesinde koruyucu fissür örtücülere, florür uygulamalarına ve çene ile kapanışın erken gelişiminin takibine odaklanır. Dr. Dilara özel gereksinimli çocukların tedavisinde de uzmandır ve herkes için sabırlı, uyumlu bir ortam sunar.</p><p>‍</p><h3>Eğitimler</h3><p>‍</p><ul role="list"><li>Çocuk Diş Hekimliği Uzmanlık Eğitimi</li><li>Çocuklarda Davranış Yönetimi Teknikleri</li><li>Pediatrik Sedasyon ve Azot Protoksit Sertifikası</li><li>Koruyucu Fissür Örtücü ve Florür Protokolleri Çalıştayı</li><li>Erken Ortodontik Değerlendirme Eğitimi</li><li>Özel Gereksinimli Hastalarda Diş Bakımı Sertifikası</li></ul><p>‍</p>

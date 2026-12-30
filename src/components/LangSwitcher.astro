@@ -1,0 +1,133 @@
+---
+import { basePath, isLocalized, localePath, locales, type Locale } from '../lib/i18n';
+// Inline SVG flags: Windows does not render flag emoji
+const langs = {
+  en: { code: 'EN', name: 'English', flag: '<path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="m0 0 60 40M60 0 0 40"/><path stroke="#C8102E" stroke-width="3" d="m0 0 60 40M60 0 0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#C8102E" stroke-width="8" d="M30 0v40M0 20h60"/>' },
+  uk: { code: 'UA', name: 'Українська', flag: '<path fill="#0057B7" d="M0 0h60v20H0z"/><path fill="#FFD700" d="M0 20h60v20H0z"/>' },
+  tr: { code: 'TR', name: 'Türkçe', flag: '<path fill="#E30A17" d="M0 0h60v40H0z"/><circle cx="22" cy="20" r="10" fill="#fff"/><circle cx="24.5" cy="20" r="8" fill="#E30A17"/><path fill="#fff" d="m29 20 9-2.9-5.6 7.6v-9.4l5.6 7.6z"/>' },
+};
+const current = langs[(Astro.currentLocale ?? 'en') as Locale];
+// English-only pages (legal, 404) have no translation to switch to: go to that language's home page
+const path = isLocalized(Astro.url.pathname) ? basePath(Astro.url.pathname) : '/';
+---
+<details class="lang-switcher">
+  <summary aria-label={`Language: ${current.name}`}>
+    <svg class="flag" viewBox="0 0 60 40" aria-hidden="true" set:html={current.flag} />
+    {current.code}
+    <svg class="chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" /></svg>
+  </summary>
+  <ul role="list">
+    {locales.map((locale) => (
+      <li>
+        <a href={localePath(locale, path)} hreflang={locale} lang={locale} aria-label={langs[locale].name} aria-current={langs[locale] === current ? 'true' : undefined}>
+          <svg class="flag" viewBox="0 0 60 40" aria-hidden="true" set:html={langs[locale].flag} />
+          {langs[locale].code}
+        </a>
+      </li>
+    ))}
+  </ul>
+</details>
+<script>
+  // <details> handles the toggle; close it on an outside click or Escape
+  const open = () => document.querySelectorAll<HTMLDetailsElement>('.lang-switcher[open]');
+  document.addEventListener('click', (e) => open().forEach((d) => { if (!d.contains(e.target as Node)) d.open = false; }));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') open().forEach((d) => { d.open = false; d.querySelector('summary')?.focus(); });
+  });
+</script>
+<style>
+  .lang-switcher {
+    position: relative;
+    width: max-content;
+    color: var(--_themes---colors--text-muted);
+    font-size: var(--_typography---text-smail--size);
+    font-weight: 500;
+    line-height: 1;
+  }
+  summary, a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 0.625rem;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s, background-color 0.2s;
+  }
+  summary {
+    padding: 0.625rem 0.5rem;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover, a:hover, a[aria-current] {
+    color: var(--_themes---colors--button-bg-parimary);
+  }
+  a:hover {
+    background-color: rgb(0 0 0 / 0.04);
+  }
+  .flag {
+    width: 1.375rem;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08);
+  }
+  .chevron {
+    width: 0.75rem;
+    height: 0.75rem;
+    transition: transform 0.2s;
+  }
+  [open] .chevron {
+    transform: rotate(180deg);
+  }
+  ul {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    min-width: 100%;
+    margin: 0;
+    padding: 0.375rem;
+    border-radius: 0.875rem;
+    background-color: #fff;
+    box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.14);
+    list-style: none;
+  }
+  a {
+    padding: 0.625rem;
+  }
+  :global(.nav-right) {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  :global(.nav-mobile) .lang-switcher {
+    margin: 0 0 1.5rem -0.5rem;
+  }
+  /* Small desktops: make room for the switcher next to the longer uk/tr labels */
+  @media (min-width: 992px) and (max-width: 1240px) {
+    :global(.right-part) {
+      column-gap: 1.25rem;
+    }
+    :global(.nav-right) {
+      gap: 1rem;
+    }
+    :global(.nav-list.nav-list) {
+      column-gap: 0.875rem;
+    }
+    :global(.nav-list-item) {
+      white-space: nowrap;
+    }
+    :global(.image.cc-nav-logo-black.cc-nav-logo-black) {
+      min-width: 11rem;
+      width: 11rem;
+    }
+  }
+  @media (max-width: 991px) {
+    :global(.nav-right) {
+      display: none;
+    }
+  }
+</style>

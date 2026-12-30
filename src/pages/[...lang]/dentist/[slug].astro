@@ -1,19 +1,18 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Nav from '../../components/Nav.astro';
-import Footer from '../../components/Footer.astro';
+import Base from '../../../layouts/Base.astro';
+import Nav from '../../../components/Nav.astro';
+import Footer from '../../../components/Footer.astro';
 import { render, type CollectionEntry } from 'astro:content';
-import { ordered } from '../../lib/content';
+import { entryPaths } from '../../../lib/content';
+import { i18n } from '../../../lib/i18n';
 
-export async function getStaticPaths() {
-  const dentists = await ordered('dentists');
-  return dentists.map((dentist) => ({ params: { slug: dentist.id }, props: { dentist } }));
-}
+export const getStaticPaths = () => entryPaths('dentists');
 
-interface Props { dentist: CollectionEntry<'dentists'> }
-const { dentist } = Astro.props;
+interface Props { entry: CollectionEntry<'dentists'> }
+const { entry: dentist } = Astro.props;
 const { name, role, intro, image, location, phone, hours, email, socials } = dentist.data;
 const { Content } = await render(dentist);
+const { t, l } = i18n(Astro.currentLocale);
 ---
 <Base title={`${name} | Aurelia Dental`} description={intro} ogImage={image} wfPage="69e60719e4afd646ee26a12d">
   <div class="page">
@@ -71,10 +70,10 @@ const { Content } = await render(dentist);
               </div>
               <div data-about-image="" class="dentist-info cc-40">
                 <div class="dentist-info-card cc-border-bottom">
-                  <div class="text-md cc-u-text">Location</div>
+                  <div class="text-md cc-u-text">{t("Location")}</div>
                   <div class="text-sm">{location}</div>
                   <a href="https://share.google/PETdSMGQEXMyQPyAA" target="_blank" rel="noopener" class="u-link cc-dentist-single w-inline-block">
-                    <div>Open on Google Maps</div>
+                    <div>{t("Open on Google Maps")}</div>
                     <div class="icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                         <path d="M20 12.5H4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
                         <path d="M15.0001 17.5C15.0001 17.5 20 13.8176 20 12.5C20 11.1824 15 7.5 15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -82,28 +81,28 @@ const { Content } = await render(dentist);
                   </a>
                 </div>
                 <div class="dentist-info-card cc-border-bottom">
-                  <div class="text-md cc-u-text">Contact us</div>
-                  <div class="text-sm cc-font-weight-500">Phone number</div>
+                  <div class="text-md cc-u-text">{t("Contact us")}</div>
+                  <div class="text-sm cc-font-weight-500">{t("Phone number")}</div>
                   <a href={`tel:${phone.replace(/[^+\d]/g, '')}`} class="u-link cc-dentist-single w-inline-block">
                     <div class="text-sm">{phone}</div>
                   </a>
                 </div>
                 <div class="dentist-info-card">
-                  <div class="text-sm" style="white-space: pre-line">{hours}</div>
+                  <div class="text-sm" style="white-space: pre-line">{t(hours)}</div>
                 </div>
                 <div class="dentist-info-card">
-                  <div class="text-sm cc-font-weight-500">Email address</div>
+                  <div class="text-sm cc-font-weight-500">{t("Email address")}</div>
                   <a href={`mailto:${email}`} class="u-link cc-dentist-single w-inline-block">
                     <div class="text-sm">{email}</div>
                   </a>
                 </div>
               </div>
               <div data-about-button="" class="cta-wrapper-price">
-                <a data-wf--button--variant="parimary" href="/contact-us" class="button w-inline-block">
-                  <div class="button-text">Book An Appointment</div>
+                <a data-wf--button--variant="parimary" href={l('/contact-us')} class="button w-inline-block">
+                  <div class="button-text">{t("Book An Appointment")}</div>
                   <div class="button-box"></div>
                 </a>
-                <link rel="prefetch" href="/contact-us">
+                <link rel="prefetch" href={l('/contact-us')}>
               </div>
             </div>
           </div>
@@ -119,31 +118,31 @@ const { Content } = await render(dentist);
               <div class="image-wrapper cc-overflow-hide"><img class="image cc-about w-variant-f21d2d58-378d-ee66-8ce4-34eb70f04c21" src="/images/fellipe-ditadi-I0LtXEpcavU-unsplash.avif" width="Auto" height="Auto" alt="" sizes="(max-width: 2400px) 100vw, 2400px" data-image-scale="" loading="lazy" srcset="/images/fellipe-ditadi-I0LtXEpcavU-unsplash-p-500.avif 500w, /images/fellipe-ditadi-I0LtXEpcavU-unsplash-p-800.avif 800w, /images/fellipe-ditadi-I0LtXEpcavU-unsplash-p-1080.avif 1080w, /images/fellipe-ditadi-I0LtXEpcavU-unsplash-p-1600.avif 1600w, /images/fellipe-ditadi-I0LtXEpcavU-unsplash-p-2000.avif 2000w, /images/fellipe-ditadi-I0LtXEpcavU-unsplash.avif 2400w"></div>
               <div data-stagger-fade-in="" class="content-col cc-about-col w-variant-f21d2d58-378d-ee66-8ce4-34eb70f04c21">
                 <div class="sub_title w-variant-f21d2d58-378d-ee66-8ce4-34eb70f04c21">
-                  <div class="text-sm cc-u-font-secondary">Our Journey</div>
+                  <div class="text-sm cc-u-font-secondary">{t("Our Journey")}</div>
                 </div>
                 <div class="title-wrapper cc-top-20 w-variant-f21d2d58-378d-ee66-8ce4-34eb70f04c21">
                   <div data-wf--heading--variant="align-left-small" style="max-width: 44rem" class="title-wrapper">
-                    <h2 data-heading="" class="custom-element text-h2"><span class="span w-variant-c1270b1b-9ff9-06d3-d661-c95efa2acc18">PRECISION DRIVEN BY TECHNOLOGY</span><span class="heading"> </span></h2>
+                    <h2 data-heading="" class="custom-element text-h2"><span class="span w-variant-c1270b1b-9ff9-06d3-d661-c95efa2acc18">{t("PRECISION DRIVEN BY TECHNOLOGY")}</span><span class="heading"> </span></h2>
                   </div>
                 </div>
                 <div class="text-wrapper cc-top-24 w-variant-f21d2d58-378d-ee66-8ce4-34eb70f04c21">
                   <div data-wf--paragraph--variant="align-left" style="max-width: 40rem" class="text-wrapper">
-                    <p data-text="" class="paragraph text-md">PHILOSOPHY</p>
+                    <p data-text="" class="paragraph text-md">{t("PHILOSOPHY")}</p>
                   </div>
                 </div>
                 <div class="content-col cc-gap-32 cc-top-64 w-variant-f21d2d58-378d-ee66-8ce4-34eb70f04c21">
                   <div class="about-sm-card">
-                    <div class="image-wrapper"><img src="/images/Icon_9.webp" loading="lazy" width="60" height="61" alt="A black and white image of a tooth with a person in it." class="image cc-about-sm"></div>
+                    <div class="image-wrapper"><img src="/images/Icon_9.webp" loading="lazy" width="60" height="61" alt={t("A black and white image of a tooth with a person in it.")} class="image cc-about-sm"></div>
                     <div class="text-wrapper cc-gap-16">
-                      <div class="text-lg">Individual Vision</div>
-                      <div class="text-sm">Every smile is a unique signature. I focus on creating results that enhance your natural features and reflect your personality.</div>
+                      <div class="text-lg">{t("Individual Vision")}</div>
+                      <div class="text-sm">{t("Every smile is a unique signature. I focus on creating results that enhance your natural features and reflect your personality.")}</div>
                     </div>
                   </div>
                   <div class="about-sm-card">
-                    <div class="image-wrapper"><img src="/images/Icon_4.webp" loading="lazy" width="60" height="61" alt="A hand holding a small group of people." class="image cc-about-sm"></div>
+                    <div class="image-wrapper"><img src="/images/Icon_4.webp" loading="lazy" width="60" height="61" alt={t("A hand holding a small group of people.")} class="image cc-about-sm"></div>
                     <div class="text-wrapper cc-gap-16">
-                      <div class="text-lg">Stress-Free Approach</div>
-                      <div class="text-sm">Log in to your patient portal for quick appointment scheduling.</div>
+                      <div class="text-lg">{t("Stress-Free Approach")}</div>
+                      <div class="text-sm">{t("Log in to your patient portal for quick appointment scheduling.")}</div>
                     </div>
                   </div>
                 </div>
@@ -157,22 +156,22 @@ const { Content } = await render(dentist);
           <div class="grid-cols cc-gap-32">
             <div class="header-col cc-gap-24">
               <div data-wf--heading--variant="align-center" style="max-width:" class="title-wrapper w-variant-6f34c57a-567c-36ce-ccc0-eea26ee5a1b9">
-                <h2 data-heading="scroll" class="custom-element text-h2"><span class="span w-variant-6f34c57a-567c-36ce-ccc0-eea26ee5a1b9">ANSWERS TO </span><span class="heading">your questions</span></h2>
+                <h2 data-heading="scroll" class="custom-element text-h2"><span class="span w-variant-6f34c57a-567c-36ce-ccc0-eea26ee5a1b9">{t("ANSWERS TO")} </span><span class="heading">{t("your questions")}</span></h2>
               </div>
               <div data-wf--paragraph--variant="align-center" style="max-width: 40rem" class="text-wrapper w-variant-513b9883-624a-38d3-22ea-a7c46f551d31">
-                <p data-text="scroll" class="paragraph w-variant-513b9883-624a-38d3-22ea-a7c46f551d31 text-md">Everything you need to know about our treatments, booking process, and clinic policies in one place.</p>
+                <p data-text="scroll" class="paragraph w-variant-513b9883-624a-38d3-22ea-a7c46f551d31 text-md">{t("Everything you need to know about our treatments, booking process, and clinic policies in one place.")}</p>
               </div>
             </div>
             <div data-stagger-fade-in="" data-current="Tab 1" data-easing="ease-in-out-sine" data-duration-in="300" data-duration-out="250" class="faq-tab w-tabs">
               <div class="faq-tab-menu w-tab-menu">
                 <a data-w-tab="Tab 1" class="faq-tab-link w-inline-block w-tab-link w--current">
-                  <div>General</div>
+                  <div>{t("General")}</div>
                 </a>
                 <a data-w-tab="Tab 2" class="faq-tab-link w-inline-block w-tab-link">
-                  <div>Customer service</div>
+                  <div>{t("Customer service")}</div>
                 </a>
                 <a data-w-tab="Tab 3" class="faq-tab-link w-inline-block w-tab-link">
-                  <div>Appointment</div>
+                  <div>{t("Appointment")}</div>
                 </a>
               </div>
               <div class="faq-tab-content w-tab-content">
@@ -186,7 +185,7 @@ const { Content } = await render(dentist);
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6">What makes Aurelia Dental different from other clinics?</div>
+                          <div class="text-h6">{t("What makes Aurelia Dental different from other clinics?")}</div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -199,7 +198,7 @@ const { Content } = await render(dentist);
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">We combine expert mastery with advanced digital technology. From Digital Smile Design to painless laser treatments, we offer a boutique experience where precision meets absolute patient comfort.</p>
+                          <p class="text-sm cc-faq">{t("We combine expert mastery with advanced digital technology. From Digital Smile Design to painless laser treatments, we offer a boutique experience where precision meets absolute patient comfort.")}</p>
                         </div>
                       </div>
                     </div>
@@ -211,7 +210,7 @@ const { Content } = await render(dentist);
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6">Are your cosmetic procedures, like veneers and whitening, safe?</div>
+                          <div class="text-h6">{t("Are your cosmetic procedures, like veneers and whitening, safe?")}</div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -224,7 +223,7 @@ const { Content } = await render(dentist);
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">Absolutely. We use only premium, biocompatible materials and minimally invasive techniques. Our goal is to enhance your natural beauty while preserving the strength and health of your original teeth.</p>
+                          <p class="text-sm cc-faq">{t("Absolutely. We use only premium, biocompatible materials and minimally invasive techniques. Our goal is to enhance your natural beauty while preserving the strength and health of your original teeth.")}</p>
                         </div>
                       </div>
                     </div>
@@ -236,7 +235,7 @@ const { Content } = await render(dentist);
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6">How do you ensure a painless experience for anxious patients?</div>
+                          <div class="text-h6">{t("How do you ensure a painless experience for anxious patients?")}</div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -249,7 +248,7 @@ const { Content } = await render(dentist);
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">We specialize in stress-free dentistry. By using the latest local anesthesia techniques and offering sedation options, we ensure that even the most complex procedures are completely comfortable and worry-free.</p>
+                          <p class="text-sm cc-faq">{t("We specialize in stress-free dentistry. By using the latest local anesthesia techniques and offering sedation options, we ensure that even the most complex procedures are completely comfortable and worry-free.")}</p>
                         </div>
                       </div>
                     </div>
@@ -261,7 +260,7 @@ const { Content } = await render(dentist);
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6">How long does a full smile transformation take?</div>
+                          <div class="text-h6">{t("How long does a full smile transformation take?")}</div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -274,7 +273,7 @@ const { Content } = await render(dentist);
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">Every journey is unique. Thanks to our digital workflow, many treatments like professional whitening or &quot;Teeth in a Day&quot; implants are completed fast. We provide a detailed timeline during your initial 3D consultation.</p>
+                          <p class="text-sm cc-faq">{t("Every journey is unique. Thanks to our digital workflow, many treatments like professional whitening or \"Teeth in a Day\" implants are completed fast. We provide a detailed timeline during your initial 3D consultation.")}</p>
                         </div>
                       </div>
                     </div>
@@ -290,7 +289,7 @@ const { Content } = await render(dentist);
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6">How can I contact customer support?</div>
+                          <div class="text-h6">{t("How can I contact customer support?")}</div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -303,7 +302,7 @@ const { Content } = await render(dentist);
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">You can reach our support team through phone, WhatsApp, or email. We are also available via Facebook Messenger to assist you with any questions or immediate concerns.</p>
+                          <p class="text-sm cc-faq">{t("You can reach our support team through phone, WhatsApp, or email. We are also available via Facebook Messenger to assist you with any questions or immediate concerns.")}</p>
                         </div>
                       </div>
                     </div>
@@ -315,7 +314,7 @@ const { Content } = await render(dentist);
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6">What are your clinic working hours?</div>
+                          <div class="text-h6">{t("What are your clinic working hours?")}</div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -328,7 +327,7 @@ const { Content } = await render(dentist);
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">Our clinic in Antalya is open Monday through Saturday. For specific hours or to check holiday schedules, please contact us directly—we aim to be as flexible as possible for your convenience.</p>
+                          <p class="text-sm cc-faq">{t("Our clinic in Antalya is open Monday through Saturday. For specific hours or to check holiday schedules, please contact us directly—we aim to be as flexible as possible for your convenience.")}</p>
                         </div>
                       </div>
                     </div>
@@ -340,7 +339,7 @@ const { Content } = await render(dentist);
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6">How quickly will I get a response?</div>
+                          <div class="text-h6">{t("How quickly will I get a response?")}</div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -353,7 +352,7 @@ const { Content } = await render(dentist);
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">During business hours, we typically respond within 5–15 minutes. For messages sent after hours or during the weekend, you can expect a detailed reply the following morning.</p>
+                          <p class="text-sm cc-faq">{t("During business hours, we typically respond within 5–15 minutes. For messages sent after hours or during the weekend, you can expect a detailed reply the following morning.")}</p>
                         </div>
                       </div>
                     </div>
@@ -365,7 +364,7 @@ const { Content } = await render(dentist);
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6">Can I reschedule or cancel my appointment?</div>
+                          <div class="text-h6">{t("Can I reschedule or cancel my appointment?")}</div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -378,7 +377,7 @@ const { Content } = await render(dentist);
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">Yes, you can reschedule or cancel through phone or messaging. We kindly ask that you inform us at least 24 hours in advance so we can offer the time slot to another patient in need.</p>
+                          <p class="text-sm cc-faq">{t("Yes, you can reschedule or cancel through phone or messaging. We kindly ask that you inform us at least 24 hours in advance so we can offer the time slot to another patient in need.")}</p>
                         </div>
                       </div>
                     </div>
@@ -390,7 +389,7 @@ const { Content } = await render(dentist);
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6">Do you offer support for international patients?</div>
+                          <div class="text-h6">{t("Do you offer support for international patients?")}</div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -403,7 +402,7 @@ const { Content } = await render(dentist);
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">Absolutely! We assist our international patients with treatment planning, scheduling multiple procedures in one visit, and providing information about clinic navigation in Antalya.</p>
+                          <p class="text-sm cc-faq">{t("Absolutely! We assist our international patients with treatment planning, scheduling multiple procedures in one visit, and providing information about clinic navigation in Antalya.")}</p>
                         </div>
                       </div>
                     </div>
@@ -415,7 +414,7 @@ const { Content } = await render(dentist);
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6">How can I get information about pricing?</div>
+                          <div class="text-h6">{t("How can I get information about pricing?")}</div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -428,7 +427,7 @@ const { Content } = await render(dentist);
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">Every treatment plan is individual. Just message or call us—we’ll share a clear breakdown of estimated costs, available treatment packages, and any ongoing offers for new patients.</p>
+                          <p class="text-sm cc-faq">{t("Every treatment plan is individual. Just message or call us—we’ll share a clear breakdown of estimated costs, available treatment packages, and any ongoing offers for new patients.")}</p>
                         </div>
                       </div>
                     </div>
@@ -444,7 +443,7 @@ const { Content } = await render(dentist);
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6">How can I book an appointment?</div>
+                          <div class="text-h6">{t("How can I book an appointment?")}</div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -457,7 +456,7 @@ const { Content } = await render(dentist);
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">You can book directly through our integrated online system, call our reception, or send us a WhatsApp message. Your appointment is confirmed instantly via SMS or email.</p>
+                          <p class="text-sm cc-faq">{t("You can book directly through our integrated online system, call our reception, or send us a WhatsApp message. Your appointment is confirmed instantly via SMS or email.")}</p>
                         </div>
                       </div>
                     </div>
@@ -469,7 +468,7 @@ const { Content } = await render(dentist);
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6">Do I need to book in advance?</div>
+                          <div class="text-h6">{t("Do I need to book in advance?")}</div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -482,7 +481,7 @@ const { Content } = await render(dentist);
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">To ensure your preferred time and specialist are available, we recommend booking 2–3 days in advance. However, we always do our best to accommodate urgent cases on the same day.</p>
+                          <p class="text-sm cc-faq">{t("To ensure your preferred time and specialist are available, we recommend booking 2–3 days in advance. However, we always do our best to accommodate urgent cases on the same day.")}</p>
                         </div>
                       </div>
                     </div>
@@ -494,7 +493,7 @@ const { Content } = await render(dentist);
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6">Can I walk in without an appointment?</div>
+                          <div class="text-h6">{t("Can I walk in without an appointment?")}</div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -507,7 +506,7 @@ const { Content } = await render(dentist);
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">Walk-ins are welcome for emergencies, but priority is given to scheduled patients. To avoid waiting and ensure a seamless experience, we suggest a quick call before you arrive.</p>
+                          <p class="text-sm cc-faq">{t("Walk-ins are welcome for emergencies, but priority is given to scheduled patients. To avoid waiting and ensure a seamless experience, we suggest a quick call before you arrive.")}</p>
                         </div>
                       </div>
                     </div>
@@ -519,7 +518,7 @@ const { Content } = await render(dentist);
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6">How can I reschedule my appointment?</div>
+                          <div class="text-h6">{t("How can I reschedule my appointment?")}</div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -532,7 +531,7 @@ const { Content } = await render(dentist);
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">Rescheduling is simple—just call us or reply to your confirmation message. We will immediately find the next available slot that fits your new schedule.</p>
+                          <p class="text-sm cc-faq">{t("Rescheduling is simple—just call us or reply to your confirmation message. We will immediately find the next available slot that fits your new schedule.")}</p>
                         </div>
                       </div>
                     </div>
@@ -544,7 +543,7 @@ const { Content } = await render(dentist);
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6">Is there a cancellation policy?<br></div>
+                          <div class="text-h6">{t("Is there a cancellation policy?")}<br></div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -557,7 +556,7 @@ const { Content } = await render(dentist);
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">Yes, we kindly ask for at least 24 hours&#x27; notice for cancellations. This allows us to manage our specialists&#x27; time effectively and offer the opening to another patient.</p>
+                          <p class="text-sm cc-faq">{t("Yes, we kindly ask for at least 24 hours' notice for cancellations. This allows us to manage our specialists' time effectively and offer the opening to another patient.")}</p>
                         </div>
                       </div>
                     </div>
@@ -569,7 +568,7 @@ const { Content } = await render(dentist);
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6"> Will I get a reminder before my appointment?</div>
+                          <div class="text-h6"> {t("Will I get a reminder before my appointment?")}</div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -582,7 +581,7 @@ const { Content } = await render(dentist);
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">Absolutely. We value your time, so we send automated WhatsApp or SMS reminders 24 hours and 1 hour before your scheduled visit so you never miss a session.</p>
+                          <p class="text-sm cc-faq">{t("Absolutely. We value your time, so we send automated WhatsApp or SMS reminders 24 hours and 1 hour before your scheduled visit so you never miss a session.")}</p>
                         </div>
                       </div>
                     </div>

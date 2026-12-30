@@ -1,14 +1,19 @@
 ---
-import Base from '../layouts/Base.astro';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
-import ServiceCard from '../components/ServiceCard.astro';
-import TeamCard from '../components/TeamCard.astro';
-import { ordered } from '../lib/content';
-const services = await ordered('services');
-const dentists = await ordered('dentists');
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import TeamCard from '../../components/TeamCard.astro';
+import { ordered } from '../../lib/content';
+import { i18n, langPaths } from '../../lib/i18n';
+
+export const getStaticPaths = () => langPaths();
+
+const { t, l } = i18n(Astro.currentLocale);
+const services = await ordered('services', Astro.currentLocale);
+const dentists = await ordered('dentists', Astro.currentLocale);
 ---
-<Base title="AURELIA DENTAL — Premium Dentistry in Antalya | High-End Dental Care" description="Experience world-class dentistry in Antalya. Aurelia Dental offers expert dental implants, aesthetic veneers, and painless treatments in a boutique environment. Book your visit today." wfPage="69e60719e4afd646ee26a11b" bodyClass="body">
+<Base title={t("AURELIA DENTAL — Premium Dentistry in Antalya | High-End Dental Care")} description={t("Experience world-class dentistry in Antalya. Aurelia Dental offers expert dental implants, aesthetic veneers, and painless treatments in a boutique environment. Book your visit today.")} wfPage="69e60719e4afd646ee26a11b" bodyClass="body">
   <Fragment slot="head">
     <script is:inline type="application/ld+json">
 {
@@ -120,43 +125,43 @@ const dentists = await ordered('dentists');
               <div class="grid-cols cc-2col cc-gap-128">
                 <div class="column-left">
                   <div data-w-id="ebb64546-be98-d780-1409-e398249d5df6" style="opacity:0" class="text-wrapp">
-                    <p class="paragraph_hero color_gold">PREMIUM DENTISTRY IN ANTALYA</p>
+                    <p class="paragraph_hero color_gold">{t("PREMIUM DENTISTRY IN ANTALYA")}</p>
                   </div>
                   <div data-wf--heading--variant="align-left" style="max-width: 36rem" class="title-wrapper">
-                    <h1 data-heading="hero" class="custom-element text-h1 cc-u-text-surface"><span class="span">The smile you deserve</span><span class="heading"> </span></h1>
+                    <h1 data-heading="hero" class="custom-element text-h1 cc-u-text-surface"><span class="span">{t("The smile you deserve")}</span><span class="heading"> </span></h1>
                   </div>
                 </div>
                 <div class="column-right cc-gap-32">
                   <div data-wf--paragraph--variant="align-left" style="max-width: " class="text-wrapper">
-                    <p data-text="hero" class="paragraph text-lg cc-u-text-surface">Fear-free treatment — uncompromising results.<br>World-class implantology and aesthetic dentistry.</p>
+                    <p data-text="hero" class="paragraph text-lg cc-u-text-surface">{t("Fear-free treatment — uncompromising results.")}<br>{t("World-class implantology and aesthetic dentistry.")}</p>
                   </div>
                   <div data-hero-button="" class="cta-wrapper-price cc-gap-16 cc-top-16">
-                    <a data-wf--button--variant="parimary" href="/contact-us" class="button w-inline-block">
-                      <div class="button-text">Book An Appointment</div>
+                    <a data-wf--button--variant="parimary" href={l('/contact-us')} class="button w-inline-block">
+                      <div class="button-text">{t("Book An Appointment")}</div>
                       <div class="button-box"></div>
                     </a>
-                    <link rel="prefetch" href="/contact-us">
-                    <a data-wf--button--variant="cc-smail" href="/services" class="button w-variant-09be7bec-d7c9-7c3d-158c-b61b5d1f011f w-inline-block">
-                      <div class="button-text">Free Consultation</div>
+                    <link rel="prefetch" href={l('/contact-us')}>
+                    <a data-wf--button--variant="cc-smail" href={l('/services')} class="button w-variant-09be7bec-d7c9-7c3d-158c-b61b5d1f011f w-inline-block">
+                      <div class="button-text">{t("Free Consultation")}</div>
                       <div class="button-box w-variant-09be7bec-d7c9-7c3d-158c-b61b5d1f011f"></div>
                     </a>
-                    <link rel="prefetch" href="/services">
+                    <link rel="prefetch" href={l('/services')}>
                   </div>
                   <div data-hero-bottom="" class="hero_bottom mobile-none">
-                    <div class="image-wrapper cc-hero-user"><img src="/images/jonathan-borba-n1B6ftPB5Eg-unsplash.avif" loading="lazy" width="54" height="54" alt="Smiling woman with shoulder-length dark hair wearing a black top against a plain background." class="image cc-hero_user"><img src="/images/marlio-barcelos-ZwvZneDjoC4-unsplash.avif" loading="lazy" width="53" height="54" alt="Bearded man with glasses and earrings wearing a black shirt in an urban setting." class="image cc-hero_user"><img src="/images/getty-images-eeDQ9T4Uib4-unsplash.avif" loading="lazy" width="53" height="54" alt="Smiling middle-aged man with gray hair and beard wearing a white shirt indoors." class="image cc-hero_user"><img src="/images/rodrigo-rodrigues-wolf-r-t-yppAybPvASA-unsplash.avif" loading="lazy" width="53" height="54" alt="Smiling woman with dark hair wearing a beige blazer and gold hoop earrings." class="image cc-hero_user">
+                    <div class="image-wrapper cc-hero-user"><img src="/images/jonathan-borba-n1B6ftPB5Eg-unsplash.avif" loading="lazy" width="54" height="54" alt={t("Smiling woman with shoulder-length dark hair wearing a black top against a plain background.")} class="image cc-hero_user"><img src="/images/marlio-barcelos-ZwvZneDjoC4-unsplash.avif" loading="lazy" width="53" height="54" alt={t("Bearded man with glasses and earrings wearing a black shirt in an urban setting.")} class="image cc-hero_user"><img src="/images/getty-images-eeDQ9T4Uib4-unsplash.avif" loading="lazy" width="53" height="54" alt={t("Smiling middle-aged man with gray hair and beard wearing a white shirt indoors.")} class="image cc-hero_user"><img src="/images/rodrigo-rodrigues-wolf-r-t-yppAybPvASA-unsplash.avif" loading="lazy" width="53" height="54" alt={t("Smiling woman with dark hair wearing a beige blazer and gold hoop earrings.")} class="image cc-hero_user">
                       <div class="number-wrapp">
                         <div class="hero_user">120+</div>
                       </div>
                     </div>
                     <div data-wf--paragraph--variant="align-left" style="max-width: 40rem" class="text-wrapper">
-                      <p data-text="" class="paragraph text-sm cc-u-text-surface">satisfied patients</p>
+                      <p data-text="" class="paragraph text-sm cc-u-text-surface">{t("satisfied patients")}</p>
                     </div>
                   </div>
                 </div>
               </div>
               <div class="hero-shadow"></div>
             </div>
-            <div class="image-hero-wrapper hide"><img src="/images/hero_maybe2.avif" loading="lazy" sizes="100vw" srcset="/images/hero_maybe2-p-500.avif 500w, /images/hero_maybe2-p-800.avif 800w, /images/hero_maybe2-p-1080.avif 1080w, /images/hero_maybe2-p-1600.avif 1600w, /images/hero_maybe2-p-2000.avif 2000w, /images/hero_maybe2-p-2600.avif 2600w, /images/hero_maybe2.avif 2912w" alt="Close-up of a white and gold nautilus shell with a single pearl inside its spiral." class="image-hero"></div>
+            <div class="image-hero-wrapper hide"><img src="/images/hero_maybe2.avif" loading="lazy" sizes="100vw" srcset="/images/hero_maybe2-p-500.avif 500w, /images/hero_maybe2-p-800.avif 800w, /images/hero_maybe2-p-1080.avif 1080w, /images/hero_maybe2-p-1600.avif 1600w, /images/hero_maybe2-p-2000.avif 2000w, /images/hero_maybe2-p-2600.avif 2600w, /images/hero_maybe2.avif 2912w" alt={t("Close-up of a white and gold nautilus shell with a single pearl inside its spiral.")} class="image-hero"></div>
           </div>
         </div>
       </section>
@@ -168,7 +173,7 @@ const dentists = await ordered('dentists');
                 <p data-text="scroll" class="paragraph w-variant-513b9883-624a-38d3-22ea-a7c46f551d31 text-md">НАШІ ПОСЛУГИ</p>
               </div>
               <div data-wf--heading--variant="align-center" style="max-width: " class="title-wrapper w-variant-6f34c57a-567c-36ce-ccc0-eea26ee5a1b9">
-                <h2 data-heading="scroll" class="custom-element text-h2"><span class="span w-variant-6f34c57a-567c-36ce-ccc0-eea26ee5a1b9">Everything for your perfect smile</span></h2>
+                <h2 data-heading="scroll" class="custom-element text-h2"><span class="span w-variant-6f34c57a-567c-36ce-ccc0-eea26ee5a1b9">{t("Everything for your perfect smile")}</span></h2>
               </div>
             </div>
             <div class="content-col">
@@ -186,68 +191,68 @@ const dentists = await ordered('dentists');
           <div class="grid-cols">
             <div class="header-col cc-gap-space-between">
               <div data-wf--heading--variant="align-center" style="max-width:" class="title-wrapper w-variant-6f34c57a-567c-36ce-ccc0-eea26ee5a1b9">
-                <h2 data-heading="scroll" class="custom-element text-h2"><span class="span w-variant-6f34c57a-567c-36ce-ccc0-eea26ee5a1b9">Why patients choose Aurelia</span><span class="heading"></span></h2>
+                <h2 data-heading="scroll" class="custom-element text-h2"><span class="span w-variant-6f34c57a-567c-36ce-ccc0-eea26ee5a1b9">{t("Why patients choose Aurelia")}</span><span class="heading"></span></h2>
               </div>
               <div data-stagger-fade-in="" class="cta-wrapper-price">
-                <a data-wf--button--variant="parimary" href="/contact-us" class="button w-inline-block">
-                  <div class="button-text">Book An Appointment</div>
+                <a data-wf--button--variant="parimary" href={l('/contact-us')} class="button w-inline-block">
+                  <div class="button-text">{t("Book An Appointment")}</div>
                   <div class="button-box"></div>
                 </a>
-                <link rel="prefetch" href="/contact-us">
+                <link rel="prefetch" href={l('/contact-us')}>
               </div>
             </div>
             <div data-stagger-fade-in="" id="w-node-d21bc817-a090-c3bb-41ac-97160270a2a9-ee26a11b" class="grid-cols cc-2col cc-left-md">
               <div class="column-left cc-gap-32">
                 <div class="about-accordion cc-active">
                   <div class="about-question">
-                    <div class="about-accordion-title">15+ Years of Excellence</div>
+                    <div class="about-accordion-title">{t("15+ Years of Excellence")}</div>
                     <div class="about-icon-box cc-active"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewbox="0 0 15 16" fill="none" class="about-icon">
                         <path d="M6.71128 12.6465V0.782127C6.71128 0.560177 6.78619 0.374378 6.93601 0.224731C7.08566 0.0749103 7.27146 0 7.49341 0C7.71536 0 7.90115 0.0749103 8.0508 0.224731C8.20062 0.374378 8.27553 0.560177 8.27553 0.782127V12.6465L13.6662 7.25579C13.8212 7.10076 14.0027 7.0242 14.2106 7.02611C14.4184 7.02819 14.6033 7.11006 14.7651 7.2717C14.9161 7.43351 14.9944 7.6167 14.9997 7.82127C15.0051 8.02584 14.9269 8.20903 14.7651 8.37085L8.15326 14.9827C8.05558 15.0804 7.9526 15.1492 7.84432 15.1892C7.73604 15.2293 7.61907 15.2494 7.49341 15.2494C7.36774 15.2494 7.25077 15.2293 7.14249 15.1892C7.03421 15.1492 6.93123 15.0804 6.83355 14.9827L0.221709 8.37085C0.0772759 8.22641 0.0034083 8.04757 0.000105986 7.83431C-0.00319633 7.62105 0.0706712 7.43351 0.221709 7.2717C0.383522 7.11006 0.569321 7.02924 0.779105 7.02924C0.989062 7.02924 1.17495 7.11006 1.33676 7.2717L6.71128 12.6465Z" fill="currentColor"></path>
                       </svg></div>
                   </div>
                   <div class="about-answer">
-                    <div class="answer-text">Our doctors are trained in Germany and Switzerland. We participate in<br>international congresses and implement world-class protocols. Members of<br>the European Association of Osseointegration (EAO).</div>
-                    <div class="answer-text color-gold">150+ implants placed | 30+ complex cases annually</div>
+                    <div class="answer-text">{t("Our doctors are trained in Germany and Switzerland. We participate in")}<br>{t("international congresses and implement world-class protocols. Members of")}<br>{t("the European Association of Osseointegration (EAO).")}</div>
+                    <div class="answer-text color-gold">{t("150+ implants placed | 30+ complex cases annually")}</div>
                   </div>
                 </div>
                 <div class="about-accordion">
                   <div class="about-question">
-                    <div class="about-accordion-title">Swiss Quality</div>
+                    <div class="about-accordion-title">{t("Swiss Quality")}</div>
                     <div class="about-icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewbox="0 0 15 16" fill="none" class="about-icon">
                         <path d="M6.71128 12.6465V0.782127C6.71128 0.560177 6.78619 0.374378 6.93601 0.224731C7.08566 0.0749103 7.27146 0 7.49341 0C7.71536 0 7.90115 0.0749103 8.0508 0.224731C8.20062 0.374378 8.27553 0.560177 8.27553 0.782127V12.6465L13.6662 7.25579C13.8212 7.10076 14.0027 7.0242 14.2106 7.02611C14.4184 7.02819 14.6033 7.11006 14.7651 7.2717C14.9161 7.43351 14.9944 7.6167 14.9997 7.82127C15.0051 8.02584 14.9269 8.20903 14.7651 8.37085L8.15326 14.9827C8.05558 15.0804 7.9526 15.1492 7.84432 15.1892C7.73604 15.2293 7.61907 15.2494 7.49341 15.2494C7.36774 15.2494 7.25077 15.2293 7.14249 15.1892C7.03421 15.1492 6.93123 15.0804 6.83355 14.9827L0.221709 8.37085C0.0772759 8.22641 0.0034083 8.04757 0.000105986 7.83431C-0.00319633 7.62105 0.0706712 7.43351 0.221709 7.2717C0.383522 7.11006 0.569321 7.02924 0.779105 7.02924C0.989062 7.02924 1.17495 7.11006 1.33676 7.2717L6.71128 12.6465Z" fill="currentColor"></path>
                       </svg></div>
                   </div>
                   <div class="about-answer">
-                    <div class="answer-text">We work exclusively with top manufacturers: Straumann (Switzerland), Nobel<br>Biocare (USA), Ivoclar Vivadent. Lifetime warranty on implants, 10 years on<br>prosthetic work.</div>
-                    <div class="answer-text color-gold">99.2% success rate | 0% infections</div>
+                    <div class="answer-text">{t("We work exclusively with top manufacturers: Straumann (Switzerland), Nobel")}<br>{t("Biocare (USA), Ivoclar Vivadent. Lifetime warranty on implants, 10 years on")}<br>{t("prosthetic work.")}</div>
+                    <div class="answer-text color-gold">{t("99.2% success rate | 0% infections")}</div>
                   </div>
                 </div>
                 <div class="about-accordion">
                   <div class="about-question">
-                    <div class="about-accordion-title">No Surprises</div>
+                    <div class="about-accordion-title">{t("No Surprises")}</div>
                     <div class="about-icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewbox="0 0 15 16" fill="none" class="about-icon">
                         <path d="M6.71128 12.6465V0.782127C6.71128 0.560177 6.78619 0.374378 6.93601 0.224731C7.08566 0.0749103 7.27146 0 7.49341 0C7.71536 0 7.90115 0.0749103 8.0508 0.224731C8.20062 0.374378 8.27553 0.560177 8.27553 0.782127V12.6465L13.6662 7.25579C13.8212 7.10076 14.0027 7.0242 14.2106 7.02611C14.4184 7.02819 14.6033 7.11006 14.7651 7.2717C14.9161 7.43351 14.9944 7.6167 14.9997 7.82127C15.0051 8.02584 14.9269 8.20903 14.7651 8.37085L8.15326 14.9827C8.05558 15.0804 7.9526 15.1492 7.84432 15.1892C7.73604 15.2293 7.61907 15.2494 7.49341 15.2494C7.36774 15.2494 7.25077 15.2293 7.14249 15.1892C7.03421 15.1492 6.93123 15.0804 6.83355 14.9827L0.221709 8.37085C0.0772759 8.22641 0.0034083 8.04757 0.000105986 7.83431C-0.00319633 7.62105 0.0706712 7.43351 0.221709 7.2717C0.383522 7.11006 0.569321 7.02924 0.779105 7.02924C0.989062 7.02924 1.17495 7.11006 1.33676 7.2717L6.71128 12.6465Z" fill="currentColor"></path>
                       </svg></div>
                   </div>
                   <div class="about-answer">
-                    <div class="answer-text">Fixed price from first consultation. No hidden costs, no additional fees.<br>Interest-free payment plans up to 12 months available.</div>
-                    <div class="answer-text color-gold">Free Consultation | Written Treatment Plan</div>
+                    <div class="answer-text">{t("Fixed price from first consultation. No hidden costs, no additional fees.")}<br>{t("Interest-free payment plans up to 12 months available.")}</div>
+                    <div class="answer-text color-gold">{t("Free Consultation | Written Treatment Plan")}</div>
                   </div>
                 </div>
                 <div class="about-accordion">
                   <div class="about-question">
-                    <div class="about-accordion-title">Fear-Free Treatment</div>
+                    <div class="about-accordion-title">{t("Fear-Free Treatment")}</div>
                     <div class="about-icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewbox="0 0 15 16" fill="none" class="about-icon">
                         <path d="M6.71128 12.6465V0.782127C6.71128 0.560177 6.78619 0.374378 6.93601 0.224731C7.08566 0.0749103 7.27146 0 7.49341 0C7.71536 0 7.90115 0.0749103 8.0508 0.224731C8.20062 0.374378 8.27553 0.560177 8.27553 0.782127V12.6465L13.6662 7.25579C13.8212 7.10076 14.0027 7.0242 14.2106 7.02611C14.4184 7.02819 14.6033 7.11006 14.7651 7.2717C14.9161 7.43351 14.9944 7.6167 14.9997 7.82127C15.0051 8.02584 14.9269 8.20903 14.7651 8.37085L8.15326 14.9827C8.05558 15.0804 7.9526 15.1492 7.84432 15.1892C7.73604 15.2293 7.61907 15.2494 7.49341 15.2494C7.36774 15.2494 7.25077 15.2293 7.14249 15.1892C7.03421 15.1492 6.93123 15.0804 6.83355 14.9827L0.221709 8.37085C0.0772759 8.22641 0.0034083 8.04757 0.000105986 7.83431C-0.00319633 7.62105 0.0706712 7.43351 0.221709 7.2717C0.383522 7.11006 0.569321 7.02924 0.779105 7.02924C0.989062 7.02924 1.17495 7.11006 1.33676 7.2717L6.71128 12.6465Z" fill="currentColor"></path>
                       </svg></div>
                   </div>
                   <div class="about-answer">
-                    <div class="answer-text">Nitrous oxide sedation for anxious patients. Local anesthesia with ultra-fine needles. Netflix during the procedure. 24/7 post-operative care.</div>
-                    <div class="answer-text color-gold">90% patients say: &quot;I felt nothing&quot;</div>
+                    <div class="answer-text">{t("Nitrous oxide sedation for anxious patients. Local anesthesia with ultra-fine needles. Netflix during the procedure. 24/7 post-operative care.")}</div>
+                    <div class="answer-text color-gold">{t("90% patients say: \"I felt nothing\"")}</div>
                   </div>
                 </div>
               </div>
-              <div class="image-wrapper cc-overflow-hide"><img class="image cc-about" src="/images/пппп2.avif" width="669" height="713" alt="Dental professional wearing face mask, gloves, and face shield examining a patient&#x27;s mouth with dental tools." sizes="(max-width: 479px) 90vw, (max-width: 767px) 92vw, (max-width: 991px) 90vw, (max-width: 1439px) 43vw, 616px" data-image-scale="" loading="lazy" srcset="/images/пппп2-p-500.avif 500w, /images/пппп2-p-800.avif 800w, /images/пппп2-p-1080.avif 1080w, /images/пппп2-p-1600.avif 1600w, /images/пппп2.avif 1920w"></div>
+              <div class="image-wrapper cc-overflow-hide"><img class="image cc-about" src="/images/пппп2.avif" width="669" height="713" alt={t("Dental professional wearing face mask, gloves, and face shield examining a patient's mouth with dental tools.")} sizes="(max-width: 479px) 90vw, (max-width: 767px) 92vw, (max-width: 991px) 90vw, (max-width: 1439px) 43vw, 616px" data-image-scale="" loading="lazy" srcset="/images/пппп2-p-500.avif 500w, /images/пппп2-p-800.avif 800w, /images/пппп2-p-1080.avif 1080w, /images/пппп2-p-1600.avif 1600w, /images/пппп2.avif 1920w"></div>
             </div>
           </div>
         </div>
@@ -257,7 +262,7 @@ const dentists = await ordered('dentists');
           <div data-about-button="" class="grid-cols cc-2col cc-left-sm">
             <div class="column-left cc-gap-space-between">
               <div class="text-wrapper">
-                <div data-text="about" class="text-sm cc-u-text">Our Core Values</div>
+                <div data-text="about" class="text-sm cc-u-text">{t("Our Core Values")}</div>
               </div>
               <div class="image-wrapper"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewbox="0 0 220 220" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img" class="value-icon">
                   <mask id="mask0_12415_28825" style="mask-type:alpha" maskunits="userSpaceOnUse" x="20" y="20" width="180" height="180">
@@ -270,15 +275,15 @@ const dentists = await ordered('dentists');
             </div>
             <div id="w-node-_8ea01687-e614-d30e-0cd7-079dc77676b7-ee26a11b" class="column-right">
               <div class="title-wrapper">
-                <h2 value-text="" class="text-h5 cc-lg"><em class="italic-text">&quot;After 15 years and over 2,000 patients, I can tell you this: dentistry isn&#x27;t about procedures — it&#x27;s about trust. Every implant we place, every smile we restore, carries our reputation. That&#x27;s why we use only Swiss materials, maintain a 99.2% success rate, and stand behind our work with lifetime warranties. When patients travel from across Europe to see us, they&#x27;re not just choosing a clinic. They&#x27;re choosing peace of mind.&quot;</em><strong class="bold-text"><br><br>— Dr. Elif Demir, DDS</strong><br><em class="italic-text-2">Founder &amp; Lead Implantologist</em></h2>
+                <h2 value-text="" class="text-h5 cc-lg"><em class="italic-text">{t("\"After 15 years and over 2,000 patients, I can tell you this: dentistry isn't about procedures — it's about trust. Every implant we place, every smile we restore, carries our reputation. That's why we use only Swiss materials, maintain a 99.2% success rate, and stand behind our work with lifetime warranties. When patients travel from across Europe to see us, they're not just choosing a clinic. They're choosing peace of mind.\"")}</em><strong class="bold-text"><br><br>{t("— Dr. Elif Demir, DDS")}</strong><br><em class="italic-text-2">{t("Founder & Lead Implantologist")}</em></h2>
               </div>
               <div data-stagger-fade-in="" class="image-wrapper cc-top-64 none">
                 <div class="text-wrapper">
-                  <div class="text-sm">We have partnered with</div>
+                  <div class="text-sm">{t("We have partnered with")}</div>
                 </div>
                 <div class="company-logo-wrap">
                   <div class="left-box"></div>
-                  <div class="logo-wrap"><img src="/images/Company-Logo.webp" loading="lazy" width="162" height="32" alt="A black and white photo of a building." class="company-logo"><img src="/images/Company-Logo_1.webp" loading="lazy" width="166" height="40" alt="A black and white photo of a computer mouse." class="company-logo"><img src="/images/Company-Logo_3.webp" loading="lazy" width="167" height="40" alt="A black and white photo of a computer mouse." class="company-logo"><img src="/images/Company-Logo_5.webp" loading="lazy" width="162" height="40" alt="A black and white photo of a clock tower." class="company-logo"><img src="/images/Company-Logo_4.webp" loading="lazy" width="154" height="40" alt="A black and white photo of a clock tower." class="company-logo"><img src="/images/Company-Logo_2.webp" loading="lazy" width="165" height="40" alt="A black and white photo of a clock tower." class="company-logo"><img src="/images/Company-Logo.webp" loading="lazy" width="162" height="32" alt="A black and white photo of a building." class="company-logo"><img src="/images/Company-Logo_1.webp" loading="lazy" width="166" height="40" alt="A black and white photo of a computer mouse." class="company-logo"><img src="/images/Company-Logo_3.webp" loading="lazy" width="167" height="40" alt="A black and white photo of a computer mouse." class="company-logo"><img src="/images/Company-Logo_5.webp" loading="lazy" width="162" height="40" alt="A black and white photo of a clock tower." class="company-logo"><img src="/images/Company-Logo_4.webp" loading="lazy" width="154" height="40" alt="A black and white photo of a clock tower." class="company-logo"><img src="/images/Company-Logo_2.webp" loading="lazy" width="165" height="40" alt="A black and white photo of a clock tower." class="company-logo"></div>
+                  <div class="logo-wrap"><img src="/images/Company-Logo.webp" loading="lazy" width="162" height="32" alt={t("A black and white photo of a building.")} class="company-logo"><img src="/images/Company-Logo_1.webp" loading="lazy" width="166" height="40" alt={t("A black and white photo of a computer mouse.")} class="company-logo"><img src="/images/Company-Logo_3.webp" loading="lazy" width="167" height="40" alt={t("A black and white photo of a computer mouse.")} class="company-logo"><img src="/images/Company-Logo_5.webp" loading="lazy" width="162" height="40" alt={t("A black and white photo of a clock tower.")} class="company-logo"><img src="/images/Company-Logo_4.webp" loading="lazy" width="154" height="40" alt={t("A black and white photo of a clock tower.")} class="company-logo"><img src="/images/Company-Logo_2.webp" loading="lazy" width="165" height="40" alt={t("A black and white photo of a clock tower.")} class="company-logo"><img src="/images/Company-Logo.webp" loading="lazy" width="162" height="32" alt={t("A black and white photo of a building.")} class="company-logo"><img src="/images/Company-Logo_1.webp" loading="lazy" width="166" height="40" alt={t("A black and white photo of a computer mouse.")} class="company-logo"><img src="/images/Company-Logo_3.webp" loading="lazy" width="167" height="40" alt={t("A black and white photo of a computer mouse.")} class="company-logo"><img src="/images/Company-Logo_5.webp" loading="lazy" width="162" height="40" alt={t("A black and white photo of a clock tower.")} class="company-logo"><img src="/images/Company-Logo_4.webp" loading="lazy" width="154" height="40" alt={t("A black and white photo of a clock tower.")} class="company-logo"><img src="/images/Company-Logo_2.webp" loading="lazy" width="165" height="40" alt={t("A black and white photo of a clock tower.")} class="company-logo"></div>
                   <div class="right-box"></div>
                 </div>
               </div>
@@ -290,51 +295,51 @@ const dentists = await ordered('dentists');
         <div class="container cc-sm">
           <div class="grid-cols cc-privacy">
             <div class="column-left">
-              <div class="image-wrapper cc-overflow-hide cc-privacy"><img class="image cc-privacy" src="/images/getty-images-1PokMw2g2sg-unsplash.avif" width="1520" height="1452" alt="Dentist and assistant wearing masks performing dental treatment on a female patient reclined in a dental chair." sizes="(max-width: 479px) 90vw, (max-width: 991px) 92vw, (max-width: 1439px) 56vw, 810px" data-image-scale="" loading="lazy" srcset="/images/getty-images-1PokMw2g2sg-unsplash-p-500.avif 500w, /images/getty-images-1PokMw2g2sg-unsplash-p-800.avif 800w, /images/getty-images-1PokMw2g2sg-unsplash-p-1080.avif 1080w, /images/getty-images-1PokMw2g2sg-unsplash.avif 1200w"></div>
+              <div class="image-wrapper cc-overflow-hide cc-privacy"><img class="image cc-privacy" src="/images/getty-images-1PokMw2g2sg-unsplash.avif" width="1520" height="1452" alt={t("Dentist and assistant wearing masks performing dental treatment on a female patient reclined in a dental chair.")} sizes="(max-width: 479px) 90vw, (max-width: 991px) 92vw, (max-width: 1439px) 56vw, 810px" data-image-scale="" loading="lazy" srcset="/images/getty-images-1PokMw2g2sg-unsplash-p-500.avif 500w, /images/getty-images-1PokMw2g2sg-unsplash-p-800.avif 800w, /images/getty-images-1PokMw2g2sg-unsplash-p-1080.avif 1080w, /images/getty-images-1PokMw2g2sg-unsplash.avif 1200w"></div>
             </div>
             <div data-stagger-fade-in="" class="column-right cc-privacy">
               <div class="header-col cc-gap-12">
                 <div data-wf--paragraph--variant="align-left" style="max-width: 24rem" class="text-wrapper">
-                  <p data-text="" class="paragraph text-md cc-u-text-surface">YOUR JOURNEY</p>
+                  <p data-text="" class="paragraph text-md cc-u-text-surface">{t("YOUR JOURNEY")}</p>
                 </div>
                 <div data-wf--heading--variant="align-left-smaller-h3" style="max-width: 24rem" class="title-wrapper">
-                  <h2 data-heading="" class="custom-element w-variant-ad874ee4-c07c-b6aa-0ae8-af351707fe8b text-h5 cc-u-text-surface"><span class="span w-variant-ad874ee4-c07c-b6aa-0ae8-af351707fe8b">From first visit to new smile</span><span class="heading"></span></h2>
+                  <h2 data-heading="" class="custom-element w-variant-ad874ee4-c07c-b6aa-0ae8-af351707fe8b text-h5 cc-u-text-surface"><span class="span w-variant-ad874ee4-c07c-b6aa-0ae8-af351707fe8b">{t("From first visit to new smile")}</span><span class="heading"></span></h2>
                 </div>
               </div>
               <div class="content-col cc-gap-32">
                 <div class="privacy_card"><img src="/images/5.svg" loading="lazy" width="48" height="48" alt="" class="image cc-privacy-icon">
                   <div class="text-wrapper cc-gap-8">
-                    <div class="text-lg cc-u-text-surface">Free Consultation</div>
-                    <div class="text-sm cc-u-text-surface cc-opacity-80">We discuss your goals and concerns. 3D scanning of teeth. Photographic documentation. Bone structure assessment (free CBCT if needed).</div>
+                    <div class="text-lg cc-u-text-surface">{t("Free Consultation")}</div>
+                    <div class="text-sm cc-u-text-surface cc-opacity-80">{t("We discuss your goals and concerns. 3D scanning of teeth. Photographic documentation. Bone structure assessment (free CBCT if needed).")}</div>
                   </div>
                 </div>
                 <div class="privacy_card"><img src="/images/6.svg" loading="lazy" width="48" height="48" alt="" class="image cc-privacy-icon">
                   <div class="text-wrapper cc-gap-8">
-                    <div class="text-lg cc-u-text-surface">Custom Plan</div>
-                    <div class="text-sm cc-u-text-surface cc-opacity-80">You receive a written plan with visualization of final result. Fixed price with all costs included. Multiple options to choose from (optimal, premium).</div>
+                    <div class="text-lg cc-u-text-surface">{t("Custom Plan")}</div>
+                    <div class="text-sm cc-u-text-surface cc-opacity-80">{t("You receive a written plan with visualization of final result. Fixed price with all costs included. Multiple options to choose from (optimal, premium).")}</div>
                   </div>
                 </div>
                 <div class="privacy_card"><img src="/images/7.svg" loading="lazy" width="48" height="48" alt="" class="image cc-privacy-icon">
                   <div class="text-wrapper cc-gap-8">
-                    <div class="text-lg cc-u-text-surface">The Treatment</div>
-                    <div class="text-sm cc-u-text-surface cc-opacity-80">Painless anesthesia. Netflix and music of your choice. Sedation option available. Breaks whenever you want. Post-operative kit for home (free).</div>
+                    <div class="text-lg cc-u-text-surface">{t("The Treatment")}</div>
+                    <div class="text-sm cc-u-text-surface cc-opacity-80">{t("Painless anesthesia. Netflix and music of your choice. Sedation option available. Breaks whenever you want. Post-operative kit for home (free).")}</div>
                   </div>
                 </div>
                 <div class="privacy_card"><img src="/images/8.svg" loading="lazy" width="48" height="48" alt="" class="image cc-privacy-icon">
                   <div class="text-wrapper cc-gap-8">
-                    <div class="text-lg cc-u-text-surface">Follow-Up Care</div>
-                    <div class="text-sm cc-u-text-surface cc-opacity-80">Check-ups at 1, 3, 6 and 12 months (free). Professional cleaning twice yearly (50% discount). 24/7 emergency support.</div>
+                    <div class="text-lg cc-u-text-surface">{t("Follow-Up Care")}</div>
+                    <div class="text-sm cc-u-text-surface cc-opacity-80">{t("Check-ups at 1, 3, 6 and 12 months (free). Professional cleaning twice yearly (50% discount). 24/7 emergency support.")}</div>
                   </div>
                 </div>
               </div>
               <div class="cta-wrapper-price">
                 <div class="text-wrapper cc-bottom-16 cc-max-390">
-                  <p class="text-sm cc-u-text-surface">Transparent process. Zero stress. Full control.</p>
+                  <p class="text-sm cc-u-text-surface">{t("Transparent process. Zero stress. Full control.")}</p>
                 </div>
                 <div class="cta-wrapper-price cc-gap-16 hide">
-                  <a href="https://appstore.com" target="_blank" class="u-link cc-button w-inline-block"><img src="/images/Cta-Image_1.webp" loading="lazy" width="144" height="49" alt="An apple store logo with the words&#x27;apple on the app store &#x27;." class="image cc-download"><img src="/images/Cta-Image_1.webp" loading="lazy" width="144" height="49" alt="An apple store logo with the words&#x27;apple on the app store &#x27;." class="image cc-download"></a>
+                  <a href="https://appstore.com" target="_blank" class="u-link cc-button w-inline-block"><img src="/images/Cta-Image_1.webp" loading="lazy" width="144" height="49" alt={t("An apple store logo with the words'apple on the app store '.")} class="image cc-download"><img src="/images/Cta-Image_1.webp" loading="lazy" width="144" height="49" alt={t("An apple store logo with the words'apple on the app store '.")} class="image cc-download"></a>
                   <link rel="prefetch" href="https://appstore.com">
-                  <a href="https://playstore.com" target="_blank" class="u-link cc-button w-inline-block"><img src="/images/Cta-Image.webp" loading="lazy" width="144" height="49" alt="The get on google play logo." class="image cc-download"><img src="/images/Cta-Image.webp" loading="lazy" width="144" height="49" alt="The get on google play logo." class="image cc-download"></a>
+                  <a href="https://playstore.com" target="_blank" class="u-link cc-button w-inline-block"><img src="/images/Cta-Image.webp" loading="lazy" width="144" height="49" alt={t("The get on google play logo.")} class="image cc-download"><img src="/images/Cta-Image.webp" loading="lazy" width="144" height="49" alt={t("The get on google play logo.")} class="image cc-download"></a>
                   <link rel="prefetch" href="https://playstore.com">
                 </div>
               </div>
@@ -349,37 +354,37 @@ const dentists = await ordered('dentists');
               <div class="header-col">
                 <div class="title-wrapper">
                   <div data-wf--heading--variant="align-left-small" style="max-width: 44rem" class="title-wrapper">
-                    <h2 data-heading="scroll" class="custom-element text-h2"><span class="span w-variant-c1270b1b-9ff9-06d3-d661-c95efa2acc18">Meet the people behind your smile</span><span class="heading"></span></h2>
+                    <h2 data-heading="scroll" class="custom-element text-h2"><span class="span w-variant-c1270b1b-9ff9-06d3-d661-c95efa2acc18">{t("Meet the people behind your smile")}</span><span class="heading"></span></h2>
                   </div>
                 </div>
                 <div class="text-wrapper cc-top-20">
                   <div data-wf--paragraph--variant="align-left" style="max-width: 40rem" class="text-wrapper">
-                    <p data-text="scroll" class="paragraph text-md">OUR TEAM</p>
+                    <p data-text="scroll" class="paragraph text-md">{t("OUR TEAM")}</p>
                   </div>
                 </div>
                 <div data-stagger-fade-in="" class="cta-wrapper-price cc-top-32">
-                  <a data-wf--button--variant="parimary" href="/dentist" class="button w-inline-block">
-                    <div class="button-text">View full team</div>
+                  <a data-wf--button--variant="parimary" href={l('/dentist')} class="button w-inline-block">
+                    <div class="button-text">{t("View full team")}</div>
                     <div class="button-box"></div>
                   </a>
-                  <link rel="prefetch" href="/dentist">
+                  <link rel="prefetch" href={l('/dentist')}>
                 </div>
               </div>
               <div data-stagger-fade-in="" class="content-col cc-team none">
                 <div class="header-col">
                   <div class="title-wrapper cc-max-180">
-                    <div class="text-h6">Hey, wanna join our team?</div>
+                    <div class="text-h6">{t("Hey, wanna join our team?")}</div>
                   </div>
                   <div class="text-wrapper cc-top-32">
-                    <p class="text-sm">If you&#x27;re dedicated to exceptional dental care and enhancing smiles, we want to hear from you.</p>
+                    <p class="text-sm">{t("If you're dedicated to exceptional dental care and enhancing smiles, we want to hear from you.")}</p>
                   </div>
                 </div>
                 <div class="cta-wrapper-price">
-                  <a data-wf--button--variant="parimary" href="/contact-us" class="button w-inline-block">
-                    <div class="button-text">View Open Positions</div>
+                  <a data-wf--button--variant="parimary" href={l('/contact-us')} class="button w-inline-block">
+                    <div class="button-text">{t("View Open Positions")}</div>
                     <div class="button-box"></div>
                   </a>
-                  <link rel="prefetch" href="/contact-us">
+                  <link rel="prefetch" href={l('/contact-us')}>
                 </div>
               </div>
             </div>
@@ -398,7 +403,7 @@ const dentists = await ordered('dentists');
           <div class="grid-cols">
             <div class="header-col cc-gap-auto">
               <div data-wf--heading--variant="align-left-small" style="max-width: 590px" class="title-wrapper">
-                <h2 data-heading="scroll" class="custom-element text-h2"><span class="span w-variant-c1270b1b-9ff9-06d3-d661-c95efa2acc18">THE AURELIA ESSENCE</span><span class="heading"></span></h2>
+                <h2 data-heading="scroll" class="custom-element text-h2"><span class="span w-variant-c1270b1b-9ff9-06d3-d661-c95efa2acc18">{t("THE AURELIA ESSENCE")}</span><span class="heading"></span></h2>
               </div>
               <div data-stagger-fade-in="" class="column-right cc-gap-16">
                 <div class="text-wrapper cc-gap-16">
@@ -419,9 +424,9 @@ const dentists = await ordered('dentists');
                         <path d="M16.753 6.90145C16.6433 6.56337 16.3441 6.32402 15.9915 6.29205L11.1818 5.85448L9.28104 1.39504C9.1407 1.06741 8.82138 0.855957 8.46595 0.855957C8.11053 0.855957 7.79108 1.06741 7.65164 1.39504L5.75084 5.85448L0.940431 6.29205C0.587805 6.32466 0.289204 6.56401 0.178866 6.90145C0.0691625 7.23952 0.170476 7.61034 0.43717 7.84472L4.07288 11.0394L3.00089 15.7706C2.92246 16.1185 3.0572 16.4783 3.34525 16.6869C3.50008 16.7997 3.68199 16.856 3.86453 16.856C4.02139 16.856 4.17839 16.8142 4.3186 16.7301L8.46595 14.2451L12.6126 16.7301C12.9167 16.9123 13.2992 16.8956 13.5867 16.6869C13.8747 16.4783 14.0095 16.1185 13.931 15.7706L12.859 11.0394L16.4947 7.84472C16.7613 7.61034 16.8627 7.24029 16.753 6.90145Z" fill="currentColor"></path>
                       </svg></div>
                   </div>
-                  <div class="text-md">4.9 (128 reviews)</div>
+                  <div class="text-md">{t("4.9 (128 reviews)")}</div>
                 </div>
-                <div class="image-wrapper cc-testimonial"><img src="/images/User-Image_7.webp" loading="lazy" width="73" height="73" alt="A woman with blonde hair is looking at the camera." class="image cc-features-user"><img src="/images/User-Image_5.webp" loading="lazy" width="73" height="73" alt="A woman wearing glasses and a white shirt." class="image cc-features-user"><img src="/images/User-Image_4.webp" loading="lazy" width="73" height="73" alt="A man with glasses and a beard smiling." class="image cc-features-user">
+                <div class="image-wrapper cc-testimonial"><img src="/images/User-Image_7.webp" loading="lazy" width="73" height="73" alt={t("A woman with blonde hair is looking at the camera.")} class="image cc-features-user"><img src="/images/User-Image_5.webp" loading="lazy" width="73" height="73" alt={t("A woman wearing glasses and a white shirt.")} class="image cc-features-user"><img src="/images/User-Image_4.webp" loading="lazy" width="73" height="73" alt={t("A man with glasses and a beard smiling.")} class="image cc-features-user">
                   <div class="hero_user cc-features">128</div>
                 </div>
               </div>
@@ -444,12 +449,12 @@ const dentists = await ordered('dentists');
                           </svg></div>
                       </div>
                       <div class="text-wrapper cc-top-40">
-                        <p class="text-lg cc-u-text-muted cc-opacity-80">&quot;After years of avoiding dentists due to fear, Aurelia changed everything. Dr.Ivanova calmed me down, explained every step, and the result exceeded myexpectations. Now I smile without thinking.&quot;</p>
+                        <p class="text-lg cc-u-text-muted cc-opacity-80">{t("\"After years of avoiding dentists due to fear, Aurelia changed everything. Dr.Ivanova calmed me down, explained every step, and the result exceeded myexpectations. Now I smile without thinking.\"")}</p>
                       </div>
                       <div class="testimonial_bottom"><img src="/images/getty-images-eeDQ9T4Uib4-unsplash.avif" loading="lazy" width="56" height="41" alt="" class="image cc-testimonial-user">
                         <div class="text-wrapper">
-                          <div class="text-lg">James Whitmore, 42 years old</div>
-                          <div class="text-sm">Full rehabilitation with 6 implants</div>
+                          <div class="text-lg">{t("James Whitmore, 42 years old")}</div>
+                          <div class="text-sm">{t("Full rehabilitation with 6 implants")}</div>
                         </div>
                       </div>
                     </div>
@@ -469,12 +474,12 @@ const dentists = await ordered('dentists');
                           </svg></div>
                       </div>
                       <div class="text-wrapper cc-top-40">
-                        <p class="text-lg cc-u-text-muted cc-opacity-80">&quot;I was always self-conscious about my smile because of tooth discoloration. The clinic worked a miracle! Everything was so comfortable and stress-free. I no longer hide my smile in photos—it&#x27;s the best investment in my confidence.&quot;</p>
+                        <p class="text-lg cc-u-text-muted cc-opacity-80">{t("\"I was always self-conscious about my smile because of tooth discoloration. The clinic worked a miracle! Everything was so comfortable and stress-free. I no longer hide my smile in photos—it's the best investment in my confidence.\"")}</p>
                       </div>
                       <div class="testimonial_bottom"><img src="/images/getty-images-wgh4eqMkh4k-unsplash.avif" loading="lazy" width="56" height="41" alt="" class="image cc-testimonial-user">
                         <div class="text-wrapper">
-                          <div class="text-lg">Anna Schmidt, 32 years old</div>
-                          <div class="text-sm">Aesthetic restoration with veneers</div>
+                          <div class="text-lg">{t("Anna Schmidt, 32 years old")}</div>
+                          <div class="text-sm">{t("Aesthetic restoration with veneers")}</div>
                         </div>
                       </div>
                     </div>
@@ -494,12 +499,12 @@ const dentists = await ordered('dentists');
                           </svg></div>
                       </div>
                       <div class="text-wrapper cc-top-40">
-                        <p class="text-lg cc-u-text-muted cc-opacity-80">&quot;I hesitated for a long time about implants, fearing the pain and that it would look unnatural. At Aurelia Dental, they created the perfect treatment plan. I can eat normally again and laugh without hesitation.&quot;</p>
+                        <p class="text-lg cc-u-text-muted cc-opacity-80">{t("\"I hesitated for a long time about implants, fearing the pain and that it would look unnatural. At Aurelia Dental, they created the perfect treatment plan. I can eat normally again and laugh without hesitation.\"")}</p>
                       </div>
                       <div class="testimonial_bottom"><img src="/images/natalia-blauth-kWbM-dnwKMA-unsplash.avif" loading="lazy" width="56" height="41" alt="" class="image cc-testimonial-user">
                         <div class="text-wrapper">
-                          <div class="text-lg">Thomas Weber, 54 years old</div>
-                          <div class="text-sm">Full upper jaw prosthetics</div>
+                          <div class="text-lg">{t("Thomas Weber, 54 years old")}</div>
+                          <div class="text-sm">{t("Full upper jaw prosthetics")}</div>
                         </div>
                       </div>
                     </div>
@@ -519,12 +524,12 @@ const dentists = await ordered('dentists');
                           </svg></div>
                       </div>
                       <div class="text-wrapper cc-top-40">
-                        <p class="text-lg cc-u-text-muted cc-opacity-80">&quot;I came in with acute pain and ended up staying for a full dental cleanup. I loved that the doctor explained every step and showed &#x27;before&#x27; and &#x27;after&#x27; photos. The whitening result is amazing—my teeth look very natural and fresh.&quot;</p>
+                        <p class="text-lg cc-u-text-muted cc-opacity-80">{t("\"I came in with acute pain and ended up staying for a full dental cleanup. I loved that the doctor explained every step and showed 'before' and 'after' photos. The whitening result is amazing—my teeth look very natural and fresh.\"")}</p>
                       </div>
                       <div class="testimonial_bottom"><img src="/images/daria-trofimova-7d4NFMwNx00-unsplash.avif" loading="lazy" width="56" height="41" alt="" class="image cc-testimonial-user">
                         <div class="text-wrapper">
-                          <div class="text-lg">Chloe Jenkins, 45 years old</div>
-                          <div class="text-sm">Deep cavity treatment and professional whitening</div>
+                          <div class="text-lg">{t("Chloe Jenkins, 45 years old")}</div>
+                          <div class="text-sm">{t("Deep cavity treatment and professional whitening")}</div>
                         </div>
                       </div>
                     </div>
@@ -544,12 +549,12 @@ const dentists = await ordered('dentists');
                           </svg></div>
                       </div>
                       <div class="text-wrapper cc-top-40">
-                        <p class="text-lg cc-u-text-muted cc-opacity-80">&quot;I was replacing old crowns. The quality of work is impressive—they are indistinguishable from my natural teeth in shape and color. I really appreciate that the clinic sticks to all deadlines. True European quality in Antalya.&quot;</p>
+                        <p class="text-lg cc-u-text-muted cc-opacity-80">{t("\"I was replacing old crowns. The quality of work is impressive—they are indistinguishable from my natural teeth in shape and color. I really appreciate that the clinic sticks to all deadlines. True European quality in Antalya.\"")}</p>
                       </div>
                       <div class="testimonial_bottom"><img src="/images/getty-images-tiHiSvf2G2s-unsplash.avif" loading="lazy" width="56" height="41" alt="" class="image cc-testimonial-user">
                         <div class="text-wrapper">
-                          <div class="text-lg">Sabine Fischer, 59 years old</div>
-                          <div class="text-sm">Zirconia crowns installation</div>
+                          <div class="text-lg">{t("Sabine Fischer, 59 years old")}</div>
+                          <div class="text-sm">{t("Zirconia crowns installation")}</div>
                         </div>
                       </div>
                     </div>
@@ -569,12 +574,12 @@ const dentists = await ordered('dentists');
                           </svg></div>
                       </div>
                       <div class="text-wrapper cc-top-40">
-                        <p class="text-lg cc-u-text-muted cc-opacity-80">&quot;At my age, it’s hard to find doctors you can trust 100%. Here, I felt genuine care. The staff is polite, and the equipment is state-of-the-art. Everything was done quickly and without complications. Highly recommended.&quot;</p>
+                        <p class="text-lg cc-u-text-muted cc-opacity-80">{t("\"At my age, it’s hard to find doctors you can trust 100%. Here, I felt genuine care. The staff is polite, and the equipment is state-of-the-art. Everything was done quickly and without complications. Highly recommended.\"")}</p>
                       </div>
                       <div class="testimonial_bottom"><img src="/images/devin-destefano-_Hedh5JKggg-unsplash.avif" loading="lazy" width="56" height="41" alt="" class="image cc-testimonial-user">
                         <div class="text-wrapper">
-                          <div class="text-lg">Liam O&#x27;Connor, 68 years old</div>
-                          <div class="text-sm">Complex extraction, bridge placement</div>
+                          <div class="text-lg">{t("Liam O'Connor, 68 years old")}</div>
+                          <div class="text-sm">{t("Complex extraction, bridge placement")}</div>
                         </div>
                       </div>
                     </div>
@@ -594,12 +599,12 @@ const dentists = await ordered('dentists');
                           </svg></div>
                       </div>
                       <div class="text-wrapper cc-top-40">
-                        <p class="text-lg cc-u-text-muted cc-opacity-80">&quot;I’m one of those people who has been terrified of dentists since childhood. Но в этой клинике атмосфера совсем другая. They treated my gums very delicately. For the first time, I go to the dentist without my knees shaking.&quot;</p>
+                        <p class="text-lg cc-u-text-muted cc-opacity-80">{t("\"I’m one of those people who has been terrified of dentists since childhood. But the atmosphere in this clinic is completely different. They treated my gums very delicately. For the first time, I go to the dentist without my knees shaking.\"")}</p>
                       </div>
                       <div class="testimonial_bottom"><img src="/images/marlio-barcelos-ZwvZneDjoC4-unsplash.avif" loading="lazy" width="56" height="41" alt="" class="image cc-testimonial-user">
                         <div class="text-wrapper">
-                          <div class="text-lg">Lucas Meier 41 years old</div>
-                          <div class="text-sm">Gum treatment and professional hygiene</div>
+                          <div class="text-lg">{t("Lucas Meier 41 years old")}</div>
+                          <div class="text-sm">{t("Gum treatment and professional hygiene")}</div>
                         </div>
                       </div>
                     </div>
@@ -619,12 +624,12 @@ const dentists = await ordered('dentists');
                           </svg></div>
                       </div>
                       <div class="text-wrapper cc-top-40">
-                        <p class="text-lg cc-u-text-muted cc-opacity-80">&quot;I wanted to fix my teeth without wearing traditional braces. The Invisalign process at Aurelia was smooth and transparent. I’m halfway through my treatment and the results are already visible. The digital planning is just mind-blowing!&quot;</p>
+                        <p class="text-lg cc-u-text-muted cc-opacity-80">{t("\"I wanted to fix my teeth without wearing traditional braces. The Invisalign process at Aurelia was smooth and transparent. I’m halfway through my treatment and the results are already visible. The digital planning is just mind-blowing!\"")}</p>
                       </div>
-                      <div class="testimonial_bottom"><img src="/images/User-Image_8.webp" loading="lazy" width="56" height="41" alt="A woman with glasses is smiling for the camera." class="image cc-testimonial-user">
+                      <div class="testimonial_bottom"><img src="/images/User-Image_8.webp" loading="lazy" width="56" height="41" alt={t("A woman with glasses is smiling for the camera.")} class="image cc-testimonial-user">
                         <div class="text-wrapper">
-                          <div class="text-lg">Camille Rousseau, 35 years old</div>
-                          <div class="text-sm">Invisalign treatment and bite correction</div>
+                          <div class="text-lg">{t("Camille Rousseau, 35 years old")}</div>
+                          <div class="text-sm">{t("Invisalign treatment and bite correction")}</div>
                         </div>
                       </div>
                     </div>
@@ -647,12 +652,12 @@ const dentists = await ordered('dentists');
             <div class="header-col-central">
               <div class="title-wrapper-center">
                 <div data-wf--heading--variant="align-center" style="max-width: 44rem" class="title-wrapper w-variant-6f34c57a-567c-36ce-ccc0-eea26ee5a1b9">
-                  <h2 data-heading="scroll" class="custom-element text-h2"><span class="span w-variant-6f34c57a-567c-36ce-ccc0-eea26ee5a1b9">Ready for the smile you deserve?</span><span class="heading"> </span></h2>
+                  <h2 data-heading="scroll" class="custom-element text-h2"><span class="span w-variant-6f34c57a-567c-36ce-ccc0-eea26ee5a1b9">{t("Ready for the smile you deserve?")}</span><span class="heading"> </span></h2>
                 </div>
               </div>
               <div class="text-wrapper-center cc-top-24">
                 <div data-wf--paragraph--variant="align-left" style="max-width: 30rem" class="text-wrapper">
-                  <p data-text="about" class="paragraph text-md">The first consultation is free. No commitment,<br>just an honest conversation and a clear plan.<br><br></p>
+                  <p data-text="about" class="paragraph text-md">{t("The first consultation is free. No commitment,")}<br>{t("just an honest conversation and a clear plan.")}<br><br></p>
                 </div>
               </div>
             </div>
@@ -660,39 +665,39 @@ const dentists = await ordered('dentists');
               <div class="form-wrapper cc-contact w-form">
                 <form id="wf-form-Contact" name="wf-form-Contact" data-name="Contact" method="get" class="form cc-gap-20" data-wf-page-id="69e60719e4afd646ee26a11b" data-wf-element-id="f033ac9e-1398-e8c3-dc90-d25f4ee203d4">
                   <div class="header-col cc-gap-16">
-                    <div class="form-group"><label for="name" class="text-field">Name</label><input class="input-field w-input" maxlength="256" name="name" data-name="Name" placeholder="Lucas Meier" type="text" id="name" required=""></div>
-                    <div class="form-group"><label for="phone" class="text-field">Phone number</label><input class="input-field w-input" maxlength="256" name="name" data-name="Name" placeholder="+90 242 724 1592" type="tel" id="phone" required=""></div>
+                    <div class="form-group"><label for="name" class="text-field">{t("Name")}</label><input class="input-field w-input" maxlength="256" name="name" data-name="Name" placeholder="Lucas Meier" type="text" id="name" required=""></div>
+                    <div class="form-group"><label for="phone" class="text-field">{t("Phone number")}</label><input class="input-field w-input" maxlength="256" name="name" data-name="Name" placeholder="+90 242 724 1592" type="tel" id="phone" required=""></div>
                   </div>
                   <div class="header-col cc-gap-16">
-                    <div class="form-group"><label for="field-2" class="text-field">Choose service</label><select id="field-2" name="field-2" data-name="Field 2" required="" class="input-field cc-select w-select">
-                        <option value="">Emergency Dental Care</option>
-                        <option value="First">Pediatric Dentistry</option>
-                        <option value="Second">Oral Surgery</option>
-                        <option value="Third">Preventive Care</option>
+                    <div class="form-group"><label for="field-2" class="text-field">{t("Choose service")}</label><select id="field-2" name="field-2" data-name="Field 2" required="" class="input-field cc-select w-select">
+                        <option value="">{t("Emergency Dental Care")}</option>
+                        <option value="First">{t("Pediatric Dentistry")}</option>
+                        <option value="Second">{t("Oral Surgery")}</option>
+                        <option value="Third">{t("Preventive Care")}</option>
                       </select></div>
-                    <div class="form-group"><label for="Date" class="text-field">Schedule a Date </label><input class="input-field w-input" maxlength="256" name="name" data-name="Name" placeholder="11/7/26" type="text" id="Date" required=""></div>
+                    <div class="form-group"><label for="Date" class="text-field">{t("Schedule a Date")} </label><input class="input-field w-input" maxlength="256" name="name" data-name="Name" placeholder="11/7/26" type="text" id="Date" required=""></div>
                   </div>
-                  <div class="form-group"><label for="field" class="text-field">Message (Optional)</label><textarea id="field" name="field" maxlength="5000" data-name="Field" placeholder="Type your message" class="input-field cc-text-area w-input"></textarea></div>
-                  <div class="cta-wrapper-price cc-top-16"><input type="submit" data-wait="Please wait..." class="form_button cc-footer w-button" value="Book free consultation"></div>
+                  <div class="form-group"><label for="field" class="text-field">{t("Message (Optional)")}</label><textarea id="field" name="field" maxlength="5000" data-name="Field" placeholder={t("Type your message")} class="input-field cc-text-area w-input"></textarea></div>
+                  <div class="cta-wrapper-price cc-top-16"><input type="submit" data-wait={t("Please wait...")} class="form_button cc-footer w-button" value={t("Book free consultation")}></div>
                 </form>
                 <div class="success-message w-form-done">
-                  <div>Thank you! Your submission has been received!</div>
+                  <div>{t("Thank you! Your submission has been received!")}</div>
                 </div>
                 <div class="error-message w-form-fail">
-                  <div>Oops! Something went wrong while submitting the form.</div>
+                  <div>{t("Oops! Something went wrong while submitting the form.")}</div>
                 </div>
               </div>
               <div class="contact-right hide">
                 <div class="contact_block">
                   <div class="contact_card">
-                    <div class="image-wrapper"><img width="49" height="48" alt="A black and white image of a map pin." loading="lazy" src="/images/Location-Icon.webp" class="image cc-contact-icon"></div>
+                    <div class="image-wrapper"><img width="49" height="48" alt={t("A black and white image of a map pin.")} loading="lazy" src="/images/Location-Icon.webp" class="image cc-contact-icon"></div>
                     <div class="grid-cols cc-gap-8">
                       <div class="text-wrapper">
-                        <div class="text-xl cc-u-text-surface">Our Office Location</div>
+                        <div class="text-xl cc-u-text-surface">{t("Our Office Location")}</div>
                         <div class="text-md cc-u-text-surface">456 Maplwn, California, USA</div>
                       </div>
-                      <a href="/contact-us" class="u-link cc-location w-inline-block">
-                        <div>Open on Google Maps</div>
+                      <a href={l('/contact-us')} class="u-link cc-location w-inline-block">
+                        <div>{t("Open on Google Maps")}</div>
                         <div class="icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 25 24" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                             <path d="M20.625 11.9998H4.625" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
                             <path d="M15.6251 17C15.6251 17 20.625 13.3176 20.625 12C20.625 10.6824 15.625 7 15.625 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -701,10 +706,10 @@ const dentists = await ordered('dentists');
                     </div>
                   </div>
                   <div class="contact_card">
-                    <div class="image-wrapper"><img width="49" height="48" alt="A black and white image of an envelope." loading="lazy" src="/images/Email-Icon.webp" class="image cc-contact-icon"></div>
+                    <div class="image-wrapper"><img width="49" height="48" alt={t("A black and white image of an envelope.")} loading="lazy" src="/images/Email-Icon.webp" class="image cc-contact-icon"></div>
                     <div class="title-wrapper">
                       <div class="grid-cols cc-gap-8">
-                        <div class="text-xl cc-u-text-surface">Send us an email</div>
+                        <div class="text-xl cc-u-text-surface">{t("Send us an email")}</div>
                         <a href="mailto:info@aureliadental.tr" class="u-link cc-contact-mail w-inline-block">
                           <div class="text-md cc-u-text-surface">info@aureliadental.tr</div>
                           <div class="icon cc-contact w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 7 11" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
@@ -715,10 +720,10 @@ const dentists = await ordered('dentists');
                     </div>
                   </div>
                   <div class="contact_card">
-                    <div class="image-wrapper"><img width="49" height="48" alt="A black and white phone with a green background." loading="lazy" src="/images/Call-Icon.webp" class="image cc-contact-icon"></div>
+                    <div class="image-wrapper"><img width="49" height="48" alt={t("A black and white phone with a green background.")} loading="lazy" src="/images/Call-Icon.webp" class="image cc-contact-icon"></div>
                     <div class="title-wrapper">
                       <div class="grid-cols cc-gap-8">
-                        <div class="text-xl cc-u-text-surface">Give us a call</div>
+                        <div class="text-xl cc-u-text-surface">{t("Give us a call")}</div>
                         <a href="tel:+902427241592" class="u-link cc-contact-mail w-inline-block">
                           <div class="text-md cc-u-text-surface">+90 242 724 1592</div>
                           <div class="icon cc-contact w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 7 11" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">

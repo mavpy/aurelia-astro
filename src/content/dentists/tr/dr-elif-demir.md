@@ -1,0 +1,6 @@
+---
+role: "Başhekim | İmplantolog"
+intro: "Rekonstrüktif cerrahide 20 yılı aşkın deneyime sahip, diş implantının öncülerinden."
+---
+
+<h2>Dr. Elif Demir Hakkında</h2><p>‍</p><p>Dr. Elif Demir, üst düzey restoratif diş bakımına sarsılmaz bağlılığıyla tanınan saygın bir implantologdur. Diş hekimliğindeki yirmi yılı aşkın deneyimiyle karmaşık ağız cerrahisi, kemik grefti ve tam ağız rehabilitasyonunda uzmanlaşmış, hastalarının en yüksek standartta bakım almasını sağlamıştır. Hasta odaklı bir felsefe benimseyen Dr. Elif, her bireyin kendine özgü işlevsel ve estetik ihtiyaçlarına yanıt veren kişisel tedavi planlarını titizlikle hazırlar. Sürekli öğrenme tutkusu, diş teknolojisindeki son gelişmeleri yakından izlemesini ve en yenilikçi çözümleri sunmasını sağlar. Klinik çalışmalarının yanı sıra genç uzmanlara mentorluk yapar ve Avrupa diş hekimliği kongrelerinde sık sık konuşmacı olarak yer alır.</p><p>‍</p><h3>Eğitimler</h3><p>‍</p><ul role="list"><li>Oral İmplantoloji Yüksek Lisansı</li><li>İleri Kemik Ogmentasyonu Sertifikası</li><li>Bilgisayar Rehberli İmplant Cerrahisi Eğitimi</li><li>PRF (Trombositten Zengin Fibrin) Teknikleri Sertifikası</li><li>Lazer Diş Hekimliği Uzmanlığı Sertifikası</li><li>Hasta Güvenliği ve İleri Sedasyon Protokolleri</li></ul>

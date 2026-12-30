@@ -1,12 +1,14 @@
 ---
 // Large dentist card (team page)
 import type { CollectionEntry } from 'astro:content';
+import { i18n } from '../lib/i18n';
 interface Props { dentist: CollectionEntry<'dentists'> }
 const { dentist } = Astro.props;
 const { name, role, image, location } = dentist.data;
+const { t, l } = i18n(Astro.currentLocale);
 ---
 <div role="listitem" class="team-coll-item w-dyn-item">
-  <a href={`/dentist/${dentist.id}`} class="team-card w-inline-block">
+  <a href={l(`/dentist/${dentist.id}`)} class="team-card w-inline-block">
     <div class="column-left cc-gap-24">
       <div class="image-wrapper cc-dentist"><img src={image} loading="lazy" alt={name} class="dentist-img"></div>
       <div class="title-wrapper cc-align-left">
@@ -17,14 +19,14 @@ const { name, role, image, location } = dentist.data;
           <div class="text-md">{role}</div>
         </div>
         <div class="text-wrapper cc-dentist-text">
-          <div class="text-sm">Location: </div>
+          <div class="text-sm">{t("Location:")} </div>
           <div class="text-sm">{location}</div>
         </div>
       </div>
     </div>
     <div class="cta-wrapper-price">
       <div class="dentst-btn">
-        <div>Appointment</div>
+        <div>{t("Appointment")}</div>
       </div>
     </div>
   </a>

@@ -1,4 +1,6 @@
 ---
+import { basePath, isLocalized, localePath, locales } from '../lib/i18n';
+
 interface Props {
   title: string;
   description?: string;
@@ -15,9 +17,13 @@ const {
 } = Astro.props;
 const ogImageUrl = Astro.site ? new URL(ogImage, Astro.site).href : ogImage;
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
+const path = basePath(Astro.url.pathname);
+const alternates = Astro.site && isLocalized(path)
+  ? [...locales, 'x-default'].map((lang) => ({ lang, href: new URL(localePath(lang === 'x-default' ? 'en' : lang, path).replace(/\/?$/, '/'), Astro.site).href }))
+  : [];
 ---
 <!DOCTYPE html>
-<html data-wf-page={wfPage} data-wf-site="69e60718e4afd646ee26a0d8" lang="en">
+<html data-wf-page={wfPage} data-wf-site="69e60718e4afd646ee26a0d8" lang={Astro.currentLocale}>
 <head>
   <meta charset="utf-8">
   <title>{title}</title>
@@ -39,12 +45,16 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
   <link href="/images/favicon.png" rel="shortcut icon" type="image/x-icon">
   <link href="/images/webclip.png" rel="apple-touch-icon">
   {canonical && <link rel="canonical" href={canonical}>}
+  {alternates.map(({ lang, href }) => <link rel="alternate" hreflang={lang} href={href}>)}
   <slot name="head" />
   <style is:inline>
     * {
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
+    /* Playfair Display SC has no small-cap dotless i, so Turkish headings use full capitals */
+    html:lang(tr) :is(.text-h1, .text-h2, .text-h3, .text-h5, .text-h6) { text-transform: uppercase; }
+    @media (max-width: 479px) { html:is(:lang(tr), :lang(uk)) :is(.text-h1, .text-h2) { font-size: clamp(1.75rem, 9.5vw, 2.5rem); line-height: 1.15; } }
     html.lenis { height: auto; }
     .lenis.lenis-smooth { scroll-behavior: auto; }
     .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }

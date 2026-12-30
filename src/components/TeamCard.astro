@@ -1,12 +1,14 @@
 ---
 // Compact dentist card (home and about pages)
 import type { CollectionEntry } from 'astro:content';
+import { i18n } from '../lib/i18n';
 interface Props { dentist: CollectionEntry<'dentists'> }
 const { dentist } = Astro.props;
 const { name, role, image } = dentist.data;
+const { l } = i18n(Astro.currentLocale);
 ---
 <div role="listitem" class="team-coll-item w-dyn-item">
-  <a data-team="" href={`/dentist/${dentist.id}`} class="u-link cc-team w-inline-block">
+  <a data-team="" href={l(`/dentist/${dentist.id}`)} class="u-link cc-team w-inline-block">
     <div class="image-wrapper cc-overflow-hide"><img data-team-img="" loading="lazy" alt={name} src={image} class="team-image"></div>
     <div class="title-wrapper cc-top-20">
       <div class="text-lg">{name}</div>

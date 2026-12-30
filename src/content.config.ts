@@ -3,7 +3,12 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const md = (dir: string) => glob({ base: `./src/content/${dir}`, pattern: '**/*.md' });
+const md = (dir: string) => glob({ base: `./src/content/${dir}`, pattern: '*.md' });
+
+// Translations: src/content/<collection>/<uk|tr>/<same file name>.md with the translated body and
+// only the translated fields; everything else (image, price, order...) comes from the English entry.
+const translated = (dir: string) => glob({ base: `./src/content/${dir}`, pattern: '{uk,tr}/*.md' });
+const text = z.string().optional();
 
 const services = defineCollection({
   loader: md('services'),
@@ -45,4 +50,11 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { services, dentists, posts };
+export const collections = {
+  services,
+  dentists,
+  posts,
+  servicesI18n: defineCollection({ loader: translated('services'), schema: z.object({ title: text, summary: text }).strict() }),
+  dentistsI18n: defineCollection({ loader: translated('dentists'), schema: z.object({ role: text, intro: text }).strict() }),
+  postsI18n: defineCollection({ loader: translated('posts'), schema: z.object({ title: text, description: text }).strict() }),
+};

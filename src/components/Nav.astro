@@ -1,63 +1,68 @@
 ---
+import LangSwitcher from './LangSwitcher.astro';
+import { basePath, i18n } from '../lib/i18n';
 interface Props { variant?: 'base' | 'transparent' }
 const { variant = 'base' } = Astro.props;
 const v = variant === 'transparent' ? ' w-variant-dd22d5e1-8d79-8c0b-41c6-8859643166b6' : '';
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const path = basePath(Astro.url.pathname);
 const current = (href: string) => (path === href ? 'page' : undefined);
+const { t, l } = i18n(Astro.currentLocale);
 ---
 <div data-wf--navigation--variant={variant} class={`navigation${v}`}>
       <div data-w-id="7efd2439-2911-0ebb-9b52-6ecee3ff0206" data-animation="default" data-collapse="medium" data-duration="400" data-easing="ease-in-out-quad" data-easing2="ease-in-out-quad" role="banner" class="navbar w-nav">
         <div class="container cc-nav">
           <div class="nav-wrapper">
-            <a href="/" aria-current={current("/")} class:list={["u-link cc-nav-logo w-nav-brand", v, { "w--current": current("/") }]}><img src="/images/Frame-15.svg" loading="lazy" width="118" height="37" alt="" class={`image cc-nav-logo-black${v}`}></a>
+            <a href={l('/')} aria-current={current("/")} class:list={["u-link cc-nav-logo w-nav-brand", v, { "w--current": current("/") }]}><img src="/images/Frame-15.svg" loading="lazy" width="118" height="37" alt="" class={`image cc-nav-logo-black${v}`}></a>
             <div class="right-part">
               <nav role="navigation" class="nav-menu w-nav-menu">
                 <ul role="list" class={`nav-list${v}`}>
                   <li class="nav-list-item">
-                    <a href="/" aria-current={current("/")} class:list={["u-link cc-nav-link w-inline-block", { "w--current": current("/") }]}>
-                      <div>Home</div>
+                    <a href={l('/')} aria-current={current("/")} class:list={["u-link cc-nav-link w-inline-block", { "w--current": current("/") }]}>
+                      <div>{t("Home")}</div>
                     </a>
-                    <link rel="prefetch" href="/">
+                    <link rel="prefetch" href={l('/')}>
                   </li>
                   <li class="nav-list-item">
-                    <a href="/about" aria-current={current("/about")} class:list={["u-link cc-nav-link w-inline-block", { "w--current": current("/about") }]}>
-                      <div>About</div>
+                    <a href={l('/about')} aria-current={current("/about")} class:list={["u-link cc-nav-link w-inline-block", { "w--current": current("/about") }]}>
+                      <div>{t("About")}</div>
                     </a>
-                    <link rel="prefetch" href="/about">
+                    <link rel="prefetch" href={l('/about')}>
                   </li>
                   <li class="nav-list-item">
-                    <a href="/dentist" aria-current={current("/dentist")} class:list={["u-link cc-nav-link w-inline-block", { "w--current": current("/dentist") }]}>
-                      <div>Team</div>
+                    <a href={l('/dentist')} aria-current={current("/dentist")} class:list={["u-link cc-nav-link w-inline-block", { "w--current": current("/dentist") }]}>
+                      <div>{t("Team")}</div>
                     </a>
-                    <link rel="prefetch" href="/dentist">
+                    <link rel="prefetch" href={l('/dentist')}>
                   </li>
                   <li class="nav-list-item">
-                    <a href="/services" aria-current={current("/services")} class:list={["u-link cc-nav-link w-inline-block", { "w--current": current("/services") }]}>
-                      <div>Services</div>
+                    <a href={l('/services')} aria-current={current("/services")} class:list={["u-link cc-nav-link w-inline-block", { "w--current": current("/services") }]}>
+                      <div>{t("Services")}</div>
                     </a>
-                    <link rel="prefetch" href="/services">
+                    <link rel="prefetch" href={l('/services')}>
                   </li>
                   <li class="nav-list-item">
-                    <a href="/blog" aria-current={current("/blog")} class:list={["u-link cc-nav-link w-inline-block", { "w--current": current("/blog") }]}>
-                      <div>Journal</div>
+                    <a href={l('/blog')} aria-current={current("/blog")} class:list={["u-link cc-nav-link w-inline-block", { "w--current": current("/blog") }]}>
+                      <div>{t("Journal")}</div>
                     </a>
-                    <link rel="prefetch" href="/blog">
+                    <link rel="prefetch" href={l('/blog')}>
                   </li>
                 </ul>
                 <div class="nav-mobile">
-                  <a data-wf--button--variant="parimary" href="/contact-us" aria-current={current("/contact-us")} class:list={["button w-inline-block", { "w--current": current("/contact-us") }]}>
-                    <div class="button-text">Contact us</div>
+                    <LangSwitcher />
+                  <a data-wf--button--variant="parimary" href={l('/contact-us')} aria-current={current("/contact-us")} class:list={["button w-inline-block", { "w--current": current("/contact-us") }]}>
+                    <div class="button-text">{t("Contact us")}</div>
                     <div class="button-box"></div>
                   </a>
-                  <link rel="prefetch" href="/contact-us">
+                  <link rel="prefetch" href={l('/contact-us')}>
                 </div>
               </nav>
               <div class="nav-right">
-                <a data-wf--button--variant="parimary" href="/contact-us" aria-current={current("/contact-us")} class:list={["button w-inline-block", { "w--current": current("/contact-us") }]}>
-                  <div class="button-text">Contact us</div>
+                <LangSwitcher />
+                <a data-wf--button--variant="parimary" href={l('/contact-us')} aria-current={current("/contact-us")} class:list={["button w-inline-block", { "w--current": current("/contact-us") }]}>
+                  <div class="button-text">{t("Contact us")}</div>
                   <div class="button-box"></div>
                 </a>
-                <link rel="prefetch" href="/contact-us">
+                <link rel="prefetch" href={l('/contact-us')}>
               </div>
             </div>
             <div class="nav-menu-button w-nav-button">

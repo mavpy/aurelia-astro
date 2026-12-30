@@ -1,74 +1,68 @@
 ---
-import Base from '../layouts/Base.astro';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
-import ServiceCard from '../components/ServiceCard.astro';
-import { ordered } from '../lib/content';
-const services = await ordered('services');
+import Base from '../../../layouts/Base.astro';
+import Nav from '../../../components/Nav.astro';
+import Footer from '../../../components/Footer.astro';
+import ServiceCard from '../../../components/ServiceCard.astro';
+import { render, type CollectionEntry } from 'astro:content';
+import { entryPaths } from '../../../lib/content';
+import { i18n } from '../../../lib/i18n';
+
+export const getStaticPaths = () => entryPaths('services');
+
+interface Props { entry: CollectionEntry<'services'>; entries: CollectionEntry<'services'>[] }
+const { entry: service, entries: services } = Astro.props;
+const { title, summary, image } = service.data;
+const { Content } = await render(service);
+const related = services.filter((s) => s.id !== service.id).slice(0, 3);
+const { t, l } = i18n(Astro.currentLocale);
 ---
-<Base title="Dental Services in Antalya | Implants, Veneers & Whitening | Aurelia" description="From 3D-guided dental implants to Hollywood smile veneers. Explore our full range of premium dental treatments at Aurelia Dental Antalya. Transparent pricing and expert results." wfPage="69e60719e4afd646ee26a124">
+<Base title={`${title} ${t('in Antalya | Professional Dental Solutions')}`} description={summary} ogImage={image} wfPage="69e60719e4afd646ee26a12b">
   <div class="page">
     <Nav />
     <div class="main">
       <section class="section">
-        <div class="container cc-sm">
-          <div class="grid-cols">
-            <div class="header-col">
-              <div class="title-wrapper">
-                <div data-wf--heading--variant="align-left" style="max-width: 1000px" class="title-wrapper">
-                  <h1 data-heading="about" class="custom-element text-h1"><span class="span">ELEVATE YOUR DENTAL EXPERIENCE</span><span class="heading"> </span></h1>
-                </div>
-              </div>
-              <div class="text-wrapper cc-top-24">
-                <div data-wf--paragraph--variant="align-left" style="max-width: 40rem" class="text-wrapper">
-                  <p data-text="about" class="paragraph text-md">OUR SERVICES</p>
-                </div>
-              </div>
-              <div data-about-button="" class="cta-wrapper-price cc-service">
-                <a data-wf--button--variant="parimary" href="/contact-us" class="button w-inline-block">
-                  <div class="button-text">Book An Appointment</div>
-                  <div class="button-box"></div>
-                </a>
-                <link rel="prefetch" href="/contact-us">
-              </div>
+        <div class="container cc-md">
+          <div class="services-wrapper">
+            <div class="title-wrapper">
+              <h1 data-heading="about" class="text-h1">{title}</h1>
             </div>
-            <div class="content-col cc-ocerflow-hide">
-              <div data-about-button="" class="services-img-wrap"><img src="/images/getty-images-1PokMw2g2sg-unsplash.avif" loading="lazy" width="530" height="680" alt="" srcset="/images/getty-images-1PokMw2g2sg-unsplash-p-500.avif 500w, /images/getty-images-1PokMw2g2sg-unsplash-p-800.avif 800w, /images/getty-images-1PokMw2g2sg-unsplash-p-1080.avif 1080w, /images/getty-images-1PokMw2g2sg-unsplash.avif 1200w" sizes="(max-width: 767px) 100vw, 530px" class="services-image"><img src="/images/getty-images-qJV07XXRPws-unsplash.avif" loading="lazy" width="530" height="680" alt="" srcset="/images/getty-images-qJV07XXRPws-unsplash-p-500.avif 500w, /images/getty-images-qJV07XXRPws-unsplash-p-800.avif 800w, /images/getty-images-qJV07XXRPws-unsplash-p-1080.avif 1080w, /images/getty-images-qJV07XXRPws-unsplash-p-1600.avif 1600w, /images/getty-images-qJV07XXRPws-unsplash-p-2000.avif 2000w, /images/getty-images-qJV07XXRPws-unsplash.avif 2400w" sizes="(max-width: 767px) 100vw, 530px" class="services-image"><img src="/images/getty-images-Ay4jU0tXdyk-unsplash.avif" loading="lazy" width="530" height="680" alt="" srcset="/images/getty-images-Ay4jU0tXdyk-unsplash-p-500.avif 500w, /images/getty-images-Ay4jU0tXdyk-unsplash-p-800.avif 800w, /images/getty-images-Ay4jU0tXdyk-unsplash-p-1080.avif 1080w, /images/getty-images-Ay4jU0tXdyk-unsplash-p-1600.avif 1600w, /images/getty-images-Ay4jU0tXdyk-unsplash.avif 1920w" sizes="(max-width: 767px) 100vw, 530px" class="services-image"><img src="/images/getty-images-q3ArNbnxNQ4-unsplash.avif" loading="lazy" width="530" height="680" alt="" srcset="/images/getty-images-q3ArNbnxNQ4-unsplash-p-500.avif 500w, /images/getty-images-q3ArNbnxNQ4-unsplash-p-800.avif 800w, /images/getty-images-q3ArNbnxNQ4-unsplash-p-1080.avif 1080w, /images/getty-images-q3ArNbnxNQ4-unsplash-p-1600.avif 1600w, /images/getty-images-q3ArNbnxNQ4-unsplash-p-2000.avif 2000w, /images/getty-images-q3ArNbnxNQ4-unsplash.avif 2400w" sizes="(max-width: 767px) 100vw, 530px" class="services-image"><img src="/images/fellipe-ditadi-5Yexiox5l3Q-unsplash.avif" loading="lazy" width="530" height="680" alt="" srcset="/images/fellipe-ditadi-5Yexiox5l3Q-unsplash-p-500.avif 500w, /images/fellipe-ditadi-5Yexiox5l3Q-unsplash-p-800.avif 800w, /images/fellipe-ditadi-5Yexiox5l3Q-unsplash-p-1080.avif 1080w, /images/fellipe-ditadi-5Yexiox5l3Q-unsplash.avif 1200w" sizes="(max-width: 767px) 100vw, 530px" class="services-image"><img src="/images/getty-images-apGIZdKiKzQ-unsplash.avif" loading="lazy" width="530" height="680" alt="" srcset="/images/getty-images-apGIZdKiKzQ-unsplash-p-500.avif 500w, /images/getty-images-apGIZdKiKzQ-unsplash-p-800.avif 800w, /images/getty-images-apGIZdKiKzQ-unsplash-p-1080.avif 1080w, /images/getty-images-apGIZdKiKzQ-unsplash-p-1600.avif 1600w, /images/getty-images-apGIZdKiKzQ-unsplash-p-2000.avif 2000w, /images/getty-images-apGIZdKiKzQ-unsplash.avif 2400w" sizes="(max-width: 767px) 100vw, 530px" class="services-image"><img src="/images/getty-images-JexumFzNEZ4-unsplash.avif" loading="lazy" width="530" height="680" alt="" srcset="/images/getty-images-JexumFzNEZ4-unsplash-p-500.avif 500w, /images/getty-images-JexumFzNEZ4-unsplash-p-800.avif 800w, /images/getty-images-JexumFzNEZ4-unsplash-p-1080.avif 1080w, /images/getty-images-JexumFzNEZ4-unsplash.avif 1200w" sizes="(max-width: 767px) 100vw, 530px" class="services-image"><img src="/images/natalia-blauth-yi92p_sAPv0-unsplash.avif" loading="lazy" width="530" height="680" alt="" srcset="/images/natalia-blauth-yi92p_sAPv0-unsplash-p-500.avif 500w, /images/natalia-blauth-yi92p_sAPv0-unsplash-p-800.avif 800w, /images/natalia-blauth-yi92p_sAPv0-unsplash-p-1080.avif 1080w, /images/natalia-blauth-yi92p_sAPv0-unsplash-p-1600.avif 1600w, /images/natalia-blauth-yi92p_sAPv0-unsplash-p-2000.avif 2000w, /images/natalia-blauth-yi92p_sAPv0-unsplash.avif 2400w" sizes="(max-width: 767px) 100vw, 530px" class="services-image"><img src="/images/getty-images-2GuqCF1ZOXg-unsplash.avif" loading="lazy" width="530" height="680" alt="" srcset="/images/getty-images-2GuqCF1ZOXg-unsplash-p-500.avif 500w, /images/getty-images-2GuqCF1ZOXg-unsplash-p-800.avif 800w, /images/getty-images-2GuqCF1ZOXg-unsplash-p-1080.avif 1080w, /images/getty-images-2GuqCF1ZOXg-unsplash-p-1600.avif 1600w, /images/getty-images-2GuqCF1ZOXg-unsplash.avif 1920w" sizes="(max-width: 767px) 100vw, 530px" class="services-image"><img src="/images/getty-images-nYhgXvvafqA-unsplash.avif" loading="lazy" width="530" height="680" alt="" srcset="/images/getty-images-nYhgXvvafqA-unsplash-p-500.avif 500w, /images/getty-images-nYhgXvvafqA-unsplash-p-800.avif 800w, /images/getty-images-nYhgXvvafqA-unsplash-p-1080.avif 1080w, /images/getty-images-nYhgXvvafqA-unsplash-p-1600.avif 1600w, /images/getty-images-nYhgXvvafqA-unsplash-p-2000.avif 2000w, /images/getty-images-nYhgXvvafqA-unsplash.avif 2400w" sizes="(max-width: 767px) 100vw, 530px" class="services-image"></div>
+            <div class="text-wrapper cc-top-20">
+              <p data-text="about" class="text-md">{summary}</p>
             </div>
-          </div>
-        </div>
-      </section>
-      <section class="section cc-u-bg-surface">
-        <div class="container cc-sm">
-          <div data-wf--about-col--variant="horizontal" class="about-col w-variant-cc39014f-846f-2267-fcfc-43e5dc52c46d">
-            <div class="image-wrapper cc-overflow-hide"><img class="image cc-about w-variant-cc39014f-846f-2267-fcfc-43e5dc52c46d" src="/images/getty-images-X0QShGGjCTU-unsplash.avif" width="Auto" height="Auto" alt="" sizes="(max-width: 2400px) 100vw, 2400px" data-image-scale="" loading="lazy" srcset="/images/getty-images-X0QShGGjCTU-unsplash-p-500.avif 500w, /images/getty-images-X0QShGGjCTU-unsplash-p-800.avif 800w, /images/getty-images-X0QShGGjCTU-unsplash-p-1080.avif 1080w, /images/getty-images-X0QShGGjCTU-unsplash-p-1600.avif 1600w, /images/getty-images-X0QShGGjCTU-unsplash-p-2000.avif 2000w, /images/getty-images-X0QShGGjCTU-unsplash.avif 2400w"></div>
-            <div data-stagger-fade-in="" class="content-col cc-about-col w-variant-cc39014f-846f-2267-fcfc-43e5dc52c46d">
-              <div class="sub_title w-variant-cc39014f-846f-2267-fcfc-43e5dc52c46d">
-                <div class="text-sm cc-u-font-secondary">Our Journey</div>
-              </div>
-              <div class="title-wrapper cc-top-20 w-variant-cc39014f-846f-2267-fcfc-43e5dc52c46d">
-                <div data-wf--heading--variant="align-left-small" style="max-width: 44rem" class="title-wrapper">
-                  <h2 data-heading="" class="custom-element text-h2"><span class="span w-variant-c1270b1b-9ff9-06d3-d661-c95efa2acc18">PRECISION DRIVEN BY TECHNOLOGY</span><span class="heading"> </span></h2>
+            <div class="image-wrapper cc-48 cc-overflow-hide"><img src={image} loading="eager" width="1216" height="640" alt="" data-about-image="" class="image cc-services"></div>
+            <div class="grid-cols cc-services">
+              <div class="column-left">
+                <div class="text-wrapper">
+                  <div data-richtext="" class="services_richtext w-richtext"><Content /></div>
                 </div>
               </div>
-              <div class="text-wrapper cc-top-24 w-variant-cc39014f-846f-2267-fcfc-43e5dc52c46d">
-                <div data-wf--paragraph--variant="align-left" style="max-width: 40rem" class="text-wrapper">
-                  <p data-text="" class="paragraph text-md">PHILOSOPHY</p>
-                </div>
-              </div>
-              <div class="content-col cc-gap-32 cc-top-64 w-variant-cc39014f-846f-2267-fcfc-43e5dc52c46d">
-                <div class="about-sm-card">
-                  <div class="image-wrapper"><img src="/images/Icon_8.webp" loading="lazy" width="60" height="61" alt="A shield with a cross on it." class="image cc-about-sm"></div>
-                  <div class="text-wrapper cc-gap-16">
-                    <div class="text-lg">Top-Tier Specialists</div>
-                    <div class="text-sm">Our highly experienced doctors combine years of expertise with a personalized approach for every patient.</div>
+              <div class="column-right">
+                <div data-about-button="" class="form-wrapper cc-services w-form">
+                  <form id="email-form-3" name="email-form-3" data-name="Email Form 3" method="get" class="form" data-wf-page-id="69e60719e4afd646ee26a12b" data-wf-element-id="e533ee18-eba3-761f-08b8-4fed2f2bb4fc">
+                    <div class="form-group"><label for="name" class="text-field">{t("Full name")}</label><input class="input-field cc-services w-input" maxlength="256" name="name" data-name="Name" placeholder="Lucas Meier" type="text" id="name" required=""></div>
+                    <div class="form-group"><label for="Phone-Number" class="text-field">{t("Phone number")}</label><input class="input-field cc-services w-input" maxlength="256" name="name" data-name="Name" placeholder=" +90 242 724 15 92" type="tel" id="Phone-Number" required=""></div>
+                    <div class="form-group"><label for="field" class="text-field">{t("Choose service")}</label><select id="field" name="field" data-name="Field" required="" class="input-field cc-services cc-select w-select">
+                        {services.map((s) => <option value={s.data.title} selected={s.id === service.id}>{s.data.title}</option>)}
+                      </select></div>
+                    <div class="form-group cc-relative"><label for="date" class="text-field">{t("Schedule a Date")} </label><input class="input-field cc-services w-input" maxlength="256" name="name" data-name="Name" placeholder="11/7/26" type="text" id="date" required="">
+                      <div class="icon cc-sm cc-absolate w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 16 17" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
+                          <g opacity="0.8" clip-path="url(#clip0_12011_4513)">
+                            <path d="M12.9109 1.73252H12.3141V1.12863C12.3141 0.783594 12.0344 0.503906 11.6894 0.503906C11.3444 0.503906 11.0647 0.783594 11.0647 1.12863V1.73252H4.9353V1.12863C4.9353 0.783594 4.65561 0.503906 4.31058 0.503906C3.96555 0.503906 3.68586 0.783594 3.68586 1.12863V1.73252H3.08909C1.38576 1.73252 0 3.11827 0 4.82158V13.4077C0 15.111 1.38576 16.4968 3.08909 16.4968H12.9109C14.6142 16.4968 16 15.111 16 13.4077V4.82158C16 3.11827 14.6142 1.73252 12.9109 1.73252ZM3.08909 2.98196H3.68586V4.20017C3.68586 4.5452 3.96555 4.82489 4.31058 4.82489C4.65561 4.82489 4.9353 4.5452 4.9353 4.20017V2.98196H11.0647V4.20017C11.0647 4.5452 11.3444 4.82489 11.6894 4.82489C12.0345 4.82489 12.3141 4.5452 12.3141 4.20017V2.98196H12.9109C13.9253 2.98196 14.7506 3.80722 14.7506 4.82158V5.41837H1.24944V4.82158C1.24944 3.80722 2.0747 2.98196 3.08909 2.98196ZM12.9109 15.2473H3.08909C2.0747 15.2473 1.24944 14.4221 1.24944 13.4077V6.66782H14.7506V13.4077C14.7506 14.4221 13.9253 15.2473 12.9109 15.2473ZM5.54962 9.12507C5.54962 9.4701 5.26993 9.74979 4.9249 9.74979H3.69629C3.35126 9.74979 3.07157 9.4701 3.07157 9.12507C3.07157 8.78003 3.35126 8.50035 3.69629 8.50035H4.9249C5.2699 8.50035 5.54962 8.78003 5.54962 9.12507ZM12.9285 9.12507C12.9285 9.4701 12.6488 9.74979 12.3037 9.74979H11.0751C10.7301 9.74979 10.4504 9.4701 10.4504 9.12507C10.4504 8.78003 10.7301 8.50035 11.0751 8.50035H12.3037C12.6487 8.50035 12.9285 8.78003 12.9285 9.12507ZM9.23548 9.12507C9.23548 9.4701 8.95579 9.74979 8.61076 9.74979H7.38215C7.03712 9.74979 6.75743 9.4701 6.75743 9.12507C6.75743 8.78003 7.03712 8.50035 7.38215 8.50035H8.61076C8.95576 8.50035 9.23548 8.78003 9.23548 9.12507ZM5.54962 12.8109C5.54962 13.156 5.26993 13.4356 4.9249 13.4356H3.69629C3.35126 13.4356 3.07157 13.156 3.07157 12.8109C3.07157 12.4659 3.35126 12.1862 3.69629 12.1862H4.9249C5.2699 12.1862 5.54962 12.4659 5.54962 12.8109ZM12.9285 12.8109C12.9285 13.156 12.6488 13.4356 12.3037 13.4356H11.0751C10.7301 13.4356 10.4504 13.156 10.4504 12.8109C10.4504 12.4659 10.7301 12.1862 11.0751 12.1862H12.3037C12.6487 12.1862 12.9285 12.4659 12.9285 12.8109ZM9.23548 12.8109C9.23548 13.156 8.95579 13.4356 8.61076 13.4356H7.38215C7.03712 13.4356 6.75743 13.156 6.75743 12.8109C6.75743 12.4659 7.03712 12.1862 7.38215 12.1862H8.61076C8.95576 12.1862 9.23548 12.4659 9.23548 12.8109Z" fill="#414651"></path>
+                          </g>
+                          <defs>
+                            <clippath id="clip0_12011_4513">
+                              <rect width="16" height="16" fill="white" transform="translate(0 0.5)"></rect>
+                            </clippath>
+                          </defs>
+                        </svg></div>
+                    </div>
+                    <div class="form-group"><label for="field-2" class="text-field">{t("Message (Optional)")}</label><textarea placeholder={t("Type your message")} maxlength="5000" id="field-2" name="field-2" data-name="Field 2" class="input-field cc-services cc-text-area w-input"></textarea></div><input type="submit" data-wait={t("Please wait...")} class="button w-button" value={t("Make An Appointment")}>
+                  </form>
+                  <div class="success-message w-form-done">
+                    <div>{t("Thank you! Your submission has been received!")}</div>
                   </div>
-                </div>
-                <div class="about-sm-card">
-                  <div class="image-wrapper"><img src="/images/Icon_8.webp" loading="lazy" width="60" height="61" alt="A shield with a cross on it." class="image cc-about-sm"></div>
-                  <div class="text-wrapper cc-gap-16">
-                    <div class="text-lg">Advanced Digital Tech</div>
-                    <div class="text-sm">We use the latest 3D scanning and AI diagnostics to ensure microscopic precision and faster recovery.</div>
+                  <div class="error-message w-form-fail">
+                    <div>{t("Oops! Something went wrong while submitting the form.")}</div>
                   </div>
                 </div>
               </div>
@@ -79,18 +73,24 @@ const services = await ordered('services');
       <section class="section">
         <div class="container">
           <div class="grid-cols">
-            <div class="header-col cc-max-640 cc-gap-24">
-              <div data-wf--heading--variant="align-center" style="max-width: " class="title-wrapper w-variant-6f34c57a-567c-36ce-ccc0-eea26ee5a1b9">
-                <h2 data-heading="scroll" class="custom-element text-h2"><span class="span w-variant-6f34c57a-567c-36ce-ccc0-eea26ee5a1b9">CHOOSE THE CARE YOU NEED</span><span class="heading"> </span></h2>
+            <div class="header-col cc-gap-auto">
+              <div class="title-wrapper">
+                <div data-wf--heading--variant="align-left" style="max-width: 32rem" class="title-wrapper">
+                  <h2 data-heading="scroll" class="custom-element text-h2"><span class="span">{t("The smile you")} </span><span class="heading">{t("deserve")}</span></h2>
+                </div>
               </div>
-              <div data-wf--paragraph--variant="align-center" style="max-width:" class="text-wrapper w-variant-513b9883-624a-38d3-22ea-a7c46f551d31">
-                <p data-text="scroll" class="paragraph w-variant-513b9883-624a-38d3-22ea-a7c46f551d31 text-md">Explore our specialized treatments. Whether you need a simple refresh or a complete transformation, we have the perfect solution for your smile.</p>
+              <div data-stagger-fade-in="" class="cta-wrapper-price">
+                <a data-wf--button--variant="parimary" href={l('/contact-us')} class="button w-inline-block">
+                  <div class="button-text">{t("See More Services")}</div>
+                  <div class="button-box"></div>
+                </a>
+                <link rel="prefetch" href={l('/contact-us')}>
               </div>
             </div>
             <div class="content-col">
               <div class="services_collection w-dyn-list">
-                <div data-stagger-fade-in="" role="list" class="services_collection_list w-dyn-items">
-                  {services.map((service) => <ServiceCard service={service} image="wrapped" />)}
+                <div data-stagger-fade-in="" role="list" class="services_collection_list cc-3item w-dyn-items">
+                  {related.map((service) => <ServiceCard service={service} />)}
                 </div>
               </div>
             </div>
@@ -102,22 +102,22 @@ const services = await ordered('services');
           <div class="grid-cols cc-gap-32">
             <div class="header-col cc-gap-24">
               <div data-wf--heading--variant="align-center" style="max-width:" class="title-wrapper w-variant-6f34c57a-567c-36ce-ccc0-eea26ee5a1b9">
-                <h2 data-heading="scroll" class="custom-element text-h2"><span class="span w-variant-6f34c57a-567c-36ce-ccc0-eea26ee5a1b9">ANSWERS TO </span><span class="heading">your questions</span></h2>
+                <h2 data-heading="scroll" class="custom-element text-h2"><span class="span w-variant-6f34c57a-567c-36ce-ccc0-eea26ee5a1b9">{t("ANSWERS TO")} </span><span class="heading">{t("your questions")}</span></h2>
               </div>
               <div data-wf--paragraph--variant="align-center" style="max-width: 40rem" class="text-wrapper w-variant-513b9883-624a-38d3-22ea-a7c46f551d31">
-                <p data-text="scroll" class="paragraph w-variant-513b9883-624a-38d3-22ea-a7c46f551d31 text-md">Everything you need to know about our treatments, booking process, and clinic policies in one place.</p>
+                <p data-text="scroll" class="paragraph w-variant-513b9883-624a-38d3-22ea-a7c46f551d31 text-md">{t("Everything you need to know about our treatments, booking process, and clinic policies in one place.")}</p>
               </div>
             </div>
             <div data-stagger-fade-in="" data-current="Tab 1" data-easing="ease-in-out-sine" data-duration-in="300" data-duration-out="250" class="faq-tab w-tabs">
               <div class="faq-tab-menu w-tab-menu">
                 <a data-w-tab="Tab 1" class="faq-tab-link w-inline-block w-tab-link w--current">
-                  <div>General</div>
+                  <div>{t("General")}</div>
                 </a>
                 <a data-w-tab="Tab 2" class="faq-tab-link w-inline-block w-tab-link">
-                  <div>Customer service</div>
+                  <div>{t("Customer service")}</div>
                 </a>
                 <a data-w-tab="Tab 3" class="faq-tab-link w-inline-block w-tab-link">
-                  <div>Appointment</div>
+                  <div>{t("Appointment")}</div>
                 </a>
               </div>
               <div class="faq-tab-content w-tab-content">
@@ -131,7 +131,7 @@ const services = await ordered('services');
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6">What makes Aurelia Dental different from other clinics?</div>
+                          <div class="text-h6">{t("What makes Aurelia Dental different from other clinics?")}</div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -144,7 +144,7 @@ const services = await ordered('services');
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">We combine expert mastery with advanced digital technology. From Digital Smile Design to painless laser treatments, we offer a boutique experience where precision meets absolute patient comfort.</p>
+                          <p class="text-sm cc-faq">{t("We combine expert mastery with advanced digital technology. From Digital Smile Design to painless laser treatments, we offer a boutique experience where precision meets absolute patient comfort.")}</p>
                         </div>
                       </div>
                     </div>
@@ -156,7 +156,7 @@ const services = await ordered('services');
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6">Are your cosmetic procedures, like veneers and whitening, safe?</div>
+                          <div class="text-h6">{t("Are your cosmetic procedures, like veneers and whitening, safe?")}</div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -169,7 +169,7 @@ const services = await ordered('services');
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">Absolutely. We use only premium, biocompatible materials and minimally invasive techniques. Our goal is to enhance your natural beauty while preserving the strength and health of your original teeth.</p>
+                          <p class="text-sm cc-faq">{t("Absolutely. We use only premium, biocompatible materials and minimally invasive techniques. Our goal is to enhance your natural beauty while preserving the strength and health of your original teeth.")}</p>
                         </div>
                       </div>
                     </div>
@@ -181,7 +181,7 @@ const services = await ordered('services');
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6">How do you ensure a painless experience for anxious patients?</div>
+                          <div class="text-h6">{t("How do you ensure a painless experience for anxious patients?")}</div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -194,7 +194,7 @@ const services = await ordered('services');
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">We specialize in stress-free dentistry. By using the latest local anesthesia techniques and offering sedation options, we ensure that even the most complex procedures are completely comfortable and worry-free.</p>
+                          <p class="text-sm cc-faq">{t("We specialize in stress-free dentistry. By using the latest local anesthesia techniques and offering sedation options, we ensure that even the most complex procedures are completely comfortable and worry-free.")}</p>
                         </div>
                       </div>
                     </div>
@@ -206,7 +206,7 @@ const services = await ordered('services');
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6">How long does a full smile transformation take?</div>
+                          <div class="text-h6">{t("How long does a full smile transformation take?")}</div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -219,7 +219,7 @@ const services = await ordered('services');
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">Every journey is unique. Thanks to our digital workflow, many treatments like professional whitening or &quot;Teeth in a Day&quot; implants are completed fast. We provide a detailed timeline during your initial 3D consultation.</p>
+                          <p class="text-sm cc-faq">{t("Every journey is unique. Thanks to our digital workflow, many treatments like professional whitening or \"Teeth in a Day\" implants are completed fast. We provide a detailed timeline during your initial 3D consultation.")}</p>
                         </div>
                       </div>
                     </div>
@@ -235,7 +235,7 @@ const services = await ordered('services');
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6">How can I contact customer support?</div>
+                          <div class="text-h6">{t("How can I contact customer support?")}</div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -248,7 +248,7 @@ const services = await ordered('services');
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">You can reach our support team through phone, WhatsApp, or email. We are also available via Facebook Messenger to assist you with any questions or immediate concerns.</p>
+                          <p class="text-sm cc-faq">{t("You can reach our support team through phone, WhatsApp, or email. We are also available via Facebook Messenger to assist you with any questions or immediate concerns.")}</p>
                         </div>
                       </div>
                     </div>
@@ -260,7 +260,7 @@ const services = await ordered('services');
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6">What are your clinic working hours?</div>
+                          <div class="text-h6">{t("What are your clinic working hours?")}</div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -273,7 +273,7 @@ const services = await ordered('services');
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">Our clinic in Antalya is open Monday through Saturday. For specific hours or to check holiday schedules, please contact us directly—we aim to be as flexible as possible for your convenience.</p>
+                          <p class="text-sm cc-faq">{t("Our clinic in Antalya is open Monday through Saturday. For specific hours or to check holiday schedules, please contact us directly—we aim to be as flexible as possible for your convenience.")}</p>
                         </div>
                       </div>
                     </div>
@@ -285,7 +285,7 @@ const services = await ordered('services');
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6">How quickly will I get a response?</div>
+                          <div class="text-h6">{t("How quickly will I get a response?")}</div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -298,7 +298,7 @@ const services = await ordered('services');
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">During business hours, we typically respond within 5–15 minutes. For messages sent after hours or during the weekend, you can expect a detailed reply the following morning.</p>
+                          <p class="text-sm cc-faq">{t("During business hours, we typically respond within 5–15 minutes. For messages sent after hours or during the weekend, you can expect a detailed reply the following morning.")}</p>
                         </div>
                       </div>
                     </div>
@@ -310,7 +310,7 @@ const services = await ordered('services');
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6">Can I reschedule or cancel my appointment?</div>
+                          <div class="text-h6">{t("Can I reschedule or cancel my appointment?")}</div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -323,7 +323,7 @@ const services = await ordered('services');
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">Yes, you can reschedule or cancel through phone or messaging. We kindly ask that you inform us at least 24 hours in advance so we can offer the time slot to another patient in need.</p>
+                          <p class="text-sm cc-faq">{t("Yes, you can reschedule or cancel through phone or messaging. We kindly ask that you inform us at least 24 hours in advance so we can offer the time slot to another patient in need.")}</p>
                         </div>
                       </div>
                     </div>
@@ -335,7 +335,7 @@ const services = await ordered('services');
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6">Do you offer support for international patients?</div>
+                          <div class="text-h6">{t("Do you offer support for international patients?")}</div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -348,7 +348,7 @@ const services = await ordered('services');
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">Absolutely! We assist our international patients with treatment planning, scheduling multiple procedures in one visit, and providing information about clinic navigation in Antalya.</p>
+                          <p class="text-sm cc-faq">{t("Absolutely! We assist our international patients with treatment planning, scheduling multiple procedures in one visit, and providing information about clinic navigation in Antalya.")}</p>
                         </div>
                       </div>
                     </div>
@@ -360,7 +360,7 @@ const services = await ordered('services');
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6">How can I get information about pricing?</div>
+                          <div class="text-h6">{t("How can I get information about pricing?")}</div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -373,7 +373,7 @@ const services = await ordered('services');
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">Every treatment plan is individual. Just message or call us—we’ll share a clear breakdown of estimated costs, available treatment packages, and any ongoing offers for new patients.</p>
+                          <p class="text-sm cc-faq">{t("Every treatment plan is individual. Just message or call us—we’ll share a clear breakdown of estimated costs, available treatment packages, and any ongoing offers for new patients.")}</p>
                         </div>
                       </div>
                     </div>
@@ -389,7 +389,7 @@ const services = await ordered('services');
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6">How can I book an appointment?</div>
+                          <div class="text-h6">{t("How can I book an appointment?")}</div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -402,7 +402,7 @@ const services = await ordered('services');
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">You can book directly through our integrated online system, call our reception, or send us a WhatsApp message. Your appointment is confirmed instantly via SMS or email.</p>
+                          <p class="text-sm cc-faq">{t("You can book directly through our integrated online system, call our reception, or send us a WhatsApp message. Your appointment is confirmed instantly via SMS or email.")}</p>
                         </div>
                       </div>
                     </div>
@@ -414,7 +414,7 @@ const services = await ordered('services');
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6">Do I need to book in advance?</div>
+                          <div class="text-h6">{t("Do I need to book in advance?")}</div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -427,7 +427,7 @@ const services = await ordered('services');
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">To ensure your preferred time and specialist are available, we recommend booking 2–3 days in advance. However, we always do our best to accommodate urgent cases on the same day.</p>
+                          <p class="text-sm cc-faq">{t("To ensure your preferred time and specialist are available, we recommend booking 2–3 days in advance. However, we always do our best to accommodate urgent cases on the same day.")}</p>
                         </div>
                       </div>
                     </div>
@@ -439,7 +439,7 @@ const services = await ordered('services');
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6">Can I walk in without an appointment?</div>
+                          <div class="text-h6">{t("Can I walk in without an appointment?")}</div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -452,7 +452,7 @@ const services = await ordered('services');
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">Walk-ins are welcome for emergencies, but priority is given to scheduled patients. To avoid waiting and ensure a seamless experience, we suggest a quick call before you arrive.</p>
+                          <p class="text-sm cc-faq">{t("Walk-ins are welcome for emergencies, but priority is given to scheduled patients. To avoid waiting and ensure a seamless experience, we suggest a quick call before you arrive.")}</p>
                         </div>
                       </div>
                     </div>
@@ -464,7 +464,7 @@ const services = await ordered('services');
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6">How can I reschedule my appointment?</div>
+                          <div class="text-h6">{t("How can I reschedule my appointment?")}</div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -477,7 +477,7 @@ const services = await ordered('services');
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">Rescheduling is simple—just call us or reply to your confirmation message. We will immediately find the next available slot that fits your new schedule.</p>
+                          <p class="text-sm cc-faq">{t("Rescheduling is simple—just call us or reply to your confirmation message. We will immediately find the next available slot that fits your new schedule.")}</p>
                         </div>
                       </div>
                     </div>
@@ -489,7 +489,7 @@ const services = await ordered('services');
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6">Is there a cancellation policy?<br></div>
+                          <div class="text-h6">{t("Is there a cancellation policy?")}<br></div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -502,7 +502,7 @@ const services = await ordered('services');
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">Yes, we kindly ask for at least 24 hours&#x27; notice for cancellations. This allows us to manage our specialists&#x27; time effectively and offer the opening to another patient.</p>
+                          <p class="text-sm cc-faq">{t("Yes, we kindly ask for at least 24 hours' notice for cancellations. This allows us to manage our specialists' time effectively and offer the opening to another patient.")}</p>
                         </div>
                       </div>
                     </div>
@@ -514,7 +514,7 @@ const services = await ordered('services');
                       </div>
                       <div class="faq_accordion">
                         <div class="faq-question">
-                          <div class="text-h6"> Will I get a reminder before my appointment?</div>
+                          <div class="text-h6"> {t("Will I get a reminder before my appointment?")}</div>
                           <div class="faq-icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <g clip-path="url(#clip0_12073_436)">
                                 <path d="M15.88 10.1875L12 14.0675L8.11998 10.1875C7.72998 9.79752 7.09998 9.79752 6.70998 10.1875C6.31998 10.5775 6.31998 11.2075 6.70998 11.5975L11.3 16.1875C11.69 16.5775 12.32 16.5775 12.71 16.1875L17.3 11.5975C17.69 11.2075 17.69 10.5775 17.3 10.1875C16.91 9.80752 16.27 9.79752 15.88 10.1875Z" fill="#323232"></path>
@@ -527,7 +527,7 @@ const services = await ordered('services');
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">Absolutely. We value your time, so we send automated WhatsApp or SMS reminders 24 hours and 1 hour before your scheduled visit so you never miss a session.</p>
+                          <p class="text-sm cc-faq">{t("Absolutely. We value your time, so we send automated WhatsApp or SMS reminders 24 hours and 1 hour before your scheduled visit so you never miss a session.")}</p>
                         </div>
                       </div>
                     </div>

@@ -1,14 +1,16 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { i18n } from '../lib/i18n';
 interface Props { post: CollectionEntry<'posts'> }
 const { post } = Astro.props;
 const { title, readTime, image } = post.data;
+const { t, l } = i18n(Astro.currentLocale);
 ---
 <div role="listitem" class="blog_collection_item w-dyn-item">
-  <a href={`/post/${post.id}`} class="u-link cc-blog-cms w-inline-block">
+  <a href={l(`/post/${post.id}`)} class="u-link cc-blog-cms w-inline-block">
     <div class="image-wrapper cc-overflow-hide"><img loading="lazy" src={image} alt="" class="blog-image"></div>
     <div class="text-wrapper cc-top-24">
-      <div class="text-sm">• {readTime}</div>
+      <div class="text-sm">• {t(readTime)}</div>
     </div>
     <div class="title-wrapper cc-top-8">
       <div class="text-h6">{title}</div>
