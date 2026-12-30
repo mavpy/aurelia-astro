@@ -1,9 +1,23 @@
 ---
-import Base from '../layouts/Base.astro';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import { render, type CollectionEntry } from 'astro:content';
+import { ordered } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const posts = await ordered('posts');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, posts } }));
+}
+
+interface Props { post: CollectionEntry<'posts'>; posts: CollectionEntry<'posts'>[] }
+const { post, posts } = Astro.props;
+const { title, description, readTime, image } = post.data;
+const { Content } = await render(post);
+const related = posts.filter((p) => p.id !== post.id).slice(0, 4);
 ---
-<Base title="- AURELIA DENTAL" wfPage="69e60719e4afd646ee26a12c">
+<Base title={`${title} | Aurelia Dental`} description={description} ogImage={image} wfPage="69e60719e4afd646ee26a12c">
   <div class="page">
     <Nav />
     <div class="main">
@@ -12,14 +26,14 @@ import Footer from '../components/Footer.astro';
           <div class="grid-cols cc-blog">
             <div class="column-left cc-blog">
               <div class="text-wrapper">
-                <div class="text-xs w-dyn-bind-empty"></div>
+                <div class="text-xs">• {readTime}</div>
               </div>
               <div class="title-wrapper cc-top-16">
-                <h1 data-heading="about" class="text-h2 w-dyn-bind-empty"></h1>
+                <h1 data-heading="about" class="text-h2">{title}</h1>
               </div>
-              <div class="image-wrapper cc-48 cc-overflow-hide"><img src="/images/Blog-Body-Image.webp" loading="lazy" width="816" height="439" alt="" data-about-image="" class="image cc-blog w-dyn-bind-empty"></div>
+              <div class="image-wrapper cc-48 cc-overflow-hide"><img src={image} loading="lazy" width="816" height="439" alt="" data-about-image="" class="image cc-blog"></div>
               <div class="text-wrapper">
-                <div data-richtext="" class="services_richtext w-dyn-bind-empty w-richtext"></div>
+                <div data-richtext="" class="services_richtext w-richtext"><Content /></div>
               </div>
             </div>
             <div class="column-right">
@@ -81,7 +95,7 @@ import Footer from '../components/Footer.astro';
                   <div class="icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 22 22" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                       <path d="M11.0026 1.83337C5.95177 1.83337 1.83594 5.94921 1.83594 11C1.83594 16.0509 5.95177 20.1667 11.0026 20.1667C16.0534 20.1667 20.1693 16.0509 20.1693 11C20.1693 5.94921 16.0534 1.83337 11.0026 1.83337ZM14.9901 14.2725C14.9442 14.3507 14.8832 14.4189 14.8108 14.4732C14.7383 14.5276 14.6557 14.567 14.5679 14.5892C14.48 14.6114 14.3886 14.6158 14.299 14.6024C14.2094 14.589 14.1234 14.5579 14.0459 14.5109L11.2043 12.815C10.4984 12.3934 9.97594 11.4675 9.97594 10.6517V6.89337C9.97594 6.51754 10.2876 6.20587 10.6634 6.20587C11.0393 6.20587 11.3509 6.51754 11.3509 6.89337V10.6517C11.3509 10.9817 11.6259 11.4675 11.9101 11.6325L14.7518 13.3284C15.0818 13.5209 15.1918 13.9425 14.9901 14.2725Z" fill="currentColor"></path>
                     </svg></div>
-                  <div class="text-sm w-dyn-bind-empty"></div>
+                  <div class="text-sm">• {readTime}</div>
                 </div>
               </div>
             </div>
@@ -99,20 +113,7 @@ import Footer from '../components/Footer.astro';
             <div class="content-col">
               <div class="blog_collection w-dyn-list">
                 <div data-stagger-fade-in="" role="list" class="blog_collcetion_list w-dyn-items">
-                  <div role="listitem" class="blog_collection_item w-dyn-item">
-                    <a href="#" class="u-link cc-blog-cms w-inline-block">
-                      <div class="image-wrapper cc-overflow-hide"><img loading="lazy" src="https://d3e54v103j8qbb.cloudfront.net/plugins/Basic/assets/placeholder.60f9b1840c.svg" alt="" class="blog-image"></div>
-                      <div class="text-wrapper cc-top-24">
-                        <div class="text-sm"></div>
-                      </div>
-                      <div class="title-wrapper cc-top-8">
-                        <div class="text-h6"></div>
-                      </div>
-                    </a>
-                  </div>
-                </div>
-                <div class="w-dyn-empty">
-                  <div>No items found.</div>
+                  {related.map((post) => <BlogCard post={post} />)}
                 </div>
               </div>
             </div>

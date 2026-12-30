@@ -2,6 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import TeamCard from '../components/TeamCard.astro';
+import { ordered } from '../lib/content';
+const dentists = await ordered('dentists');
 ---
 <Base title="About Aurelia Dental | Our Philosophy & Expert Team in Antalya" description="Learn more about the mission of Aurelia Dental. Meet our multidisciplinary team of experts dedicated to digital precision and your personal comfort in Antalya, Turkey." wfPage="69e60719e4afd646ee26a123">
   <div class="page">
@@ -181,7 +184,7 @@ import Footer from '../components/Footer.astro';
                       <div class="image-wrapper"><img src="/images/Icon_6.webp" loading="lazy" width="60" height="61" alt="A toothbrush with a toothpaste on it." class="image cc-about-sm"></div>
                       <div class="text-wrapper cc-gap-16">
                         <div class="text-lg">Mastering the Swiss Standard</div>
-                        <div class="text-sm">To achieve this, we spent over a decade mastering strict Swiss ITI protocols across the globe. Today, we bring this world-class expertise to Varna, merging high-tech digital diagnostics with an artist’s touch. Every smile we restore is a testament to our journey — proving that absolute precision and natural harmony can coexist perfectly.</div>
+                        <div class="text-sm">To achieve this, we spent over a decade mastering strict Swiss ITI protocols across the globe. Today, we bring this world-class expertise to Antalya, merging high-tech digital diagnostics with an artist’s touch. Every smile we restore is a testament to our journey — proving that absolute precision and natural harmony can coexist perfectly.</div>
                       </div>
                     </div>
                   </div>
@@ -269,21 +272,7 @@ import Footer from '../components/Footer.astro';
             <div class="column-right">
               <div class="team-collection w-dyn-list">
                 <div role="list" class="team-coll-list w-dyn-items">
-                  <div role="listitem" class="team-coll-item w-dyn-item">
-                    <a data-team="" href="#" class="u-link cc-team w-inline-block">
-                      <div class="image-wrapper cc-overflow-hide"><img data-team-img="" loading="lazy" alt="" src="https://d3e54v103j8qbb.cloudfront.net/plugins/Basic/assets/placeholder.60f9b1840c.svg" class="team-image"></div>
-                      <div class="title-wrapper cc-top-20">
-                        <div class="text-lg"></div>
-                      </div>
-                      <div class="text-wrapper cc-top-8">
-                        <p class="text-sm"></p>
-                      </div>
-                      <div class="team-bg"></div>
-                    </a>
-                  </div>
-                </div>
-                <div class="w-dyn-empty">
-                  <div>No items found.</div>
+                  {dentists.slice(2, 5).map((dentist) => <TeamCard dentist={dentist} />)}
                 </div>
               </div>
             </div>
@@ -466,7 +455,7 @@ import Footer from '../components/Footer.astro';
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">Our clinic in Varna is open Monday through Saturday. For specific hours or to check holiday schedules, please contact us directly—we aim to be as flexible as possible for your convenience.</p>
+                          <p class="text-sm cc-faq">Our clinic in Antalya is open Monday through Saturday. For specific hours or to check holiday schedules, please contact us directly—we aim to be as flexible as possible for your convenience.</p>
                         </div>
                       </div>
                     </div>
@@ -541,7 +530,7 @@ import Footer from '../components/Footer.astro';
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">Absolutely! We assist our international patients with treatment planning, scheduling multiple procedures in one visit, and providing information about clinic navigation in Varna.</p>
+                          <p class="text-sm cc-faq">Absolutely! We assist our international patients with treatment planning, scheduling multiple procedures in one visit, and providing information about clinic navigation in Antalya.</p>
                         </div>
                       </div>
                     </div>

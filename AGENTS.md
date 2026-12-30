@@ -24,8 +24,11 @@ The design comes from the Webflow export in `aurelia-dental.webflow/`.
 ```text
 src/pages/          routes (one .astro file per page)
 src/layouts/Base.astro     <head>, meta, Webflow attrs, scripts (props: title, description, wfPage, bodyClass)
-src/components/     Nav.astro (variant base|transparent), Footer.astro
-public/             static assets served as-is (css, js, images, fonts, videos)
+src/components/     Nav.astro (variant base|transparent), Footer.astro, cards: ServiceCard, TeamCard, DentistCard, BlogCard
+src/content/        services/, dentists/, posts/ (Markdown; frontmatter fields + Webflow rich text HTML as the body)
+src/content.config.ts  collection schemas
+src/lib/content.ts  ordered(name): entries sorted by `order`
+public/             static assets served as-is (css, js, js/vendor, images, images/cms, fonts, videos)
 aurelia-dental.webflow/  original Webflow export (reference only)
 ```
 
@@ -39,7 +42,8 @@ aurelia-dental.webflow/  original Webflow export (reference only)
 - `webflow.js` needs the `data-wf-page` / `data-wf-site` attributes on `<html>` for interactions to work.
 - Fonts: Bricolage Grotesque, Inter, Manrope, Playfair Display (local files in `fonts/`)
 - Assets: about 77 MB (images in avif/webp, hero videos in mp4/webm, a Lottie nav menu in `documents/`)
-- `detail_*` pages are Webflow CMS templates. Plan: Astro content collections.
+- The `detail_*` CMS templates are now `src/pages/{services,dentist,post}/[slug].astro`. The export had no CMS data, so the content was imported from the live site (aurelia-dental.webflow.io).
+- Clinic facts: Antalya, Türkiye · +90 242 724 1592 · info@aureliadental.tr
 
 ## Planned features
 

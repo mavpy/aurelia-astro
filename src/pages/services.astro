@@ -2,6 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import { ordered } from '../lib/content';
+const services = await ordered('services');
 ---
 <Base title="Dental Services in Antalya | Implants, Veneers & Whitening | Aurelia" description="From 3D-guided dental implants to Hollywood smile veneers. Explore our full range of premium dental treatments at Aurelia Dental Antalya. Transparent pricing and expert results." wfPage="69e60719e4afd646ee26a124">
   <div class="page">
@@ -87,35 +90,7 @@ import Footer from '../components/Footer.astro';
             <div class="content-col">
               <div class="services_collection w-dyn-list">
                 <div data-stagger-fade-in="" role="list" class="services_collection_list w-dyn-items">
-                  <div role="listitem" class="services_collection_item w-dyn-item">
-                    <a data-wf--services-card--variant="base" href="#" class="u-link cc-services-cms w-inline-block">
-                      <div class="image-wrapper cc-services-logo"><img width="37" src="" alt="" loading="lazy" class="image cc-services-icon"></div>
-                      <div class="card-conten-wrapper">
-                        <div class="title-wrapper cc-top-80">
-                          <h3 class="text-h5"></h3>
-                        </div>
-                        <div class="text-wrapper cc-top-20">
-                          <p class="text-lg cc-u-text-muted"></p>
-                        </div>
-                      </div>
-                      <div class="bottom-text-wrapp">
-                        <div class="cta-wrapper-price cc-services">
-                          <div class="text-xs-bigger cc-u-text-accent"></div>
-                        </div>
-                        <div class="cta-wrapper-price cc-services">
-                          <div class="text-xs cc-u-text-accent">View details</div>
-                          <div class="services-icon mobile-none w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 24" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
-                              <path d="M20.0001 11.9998H4.00012" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                              <path d="M15.0003 17C15.0003 17 20.0002 13.3176 20.0002 12C20.0002 10.6824 15.0002 7 15.0002 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                            </svg></div>
-                        </div>
-                      </div>
-                    </a>
-                    <div class="image-wrapper cc-services"><img width="729" height="420" alt="" src="/images/Services.webp" loading="lazy" class="services-img w-dyn-bind-empty"></div>
-                  </div>
-                </div>
-                <div class="w-dyn-empty">
-                  <div>No items found.</div>
+                  {services.map((service) => <ServiceCard service={service} image="wrapped" />)}
                 </div>
               </div>
             </div>
@@ -298,7 +273,7 @@ import Footer from '../components/Footer.astro';
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">Our clinic in Varna is open Monday through Saturday. For specific hours or to check holiday schedules, please contact us directly—we aim to be as flexible as possible for your convenience.</p>
+                          <p class="text-sm cc-faq">Our clinic in Antalya is open Monday through Saturday. For specific hours or to check holiday schedules, please contact us directly—we aim to be as flexible as possible for your convenience.</p>
                         </div>
                       </div>
                     </div>
@@ -373,7 +348,7 @@ import Footer from '../components/Footer.astro';
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">Absolutely! We assist our international patients with treatment planning, scheduling multiple procedures in one visit, and providing information about clinic navigation in Varna.</p>
+                          <p class="text-sm cc-faq">Absolutely! We assist our international patients with treatment planning, scheduling multiple procedures in one visit, and providing information about clinic navigation in Antalya.</p>
                         </div>
                       </div>
                     </div>

@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props {
+  service: CollectionEntry<'services'>;
+  /** Large image after the card: hidden (home hover image), wrapped (services page) or none */
+  image?: 'hidden' | 'wrapped';
+}
+const { service, image } = Astro.props;
+const { title, summary, price, icon, thumbnail } = service.data;
+---
+<div role="listitem" class="services_collection_item w-dyn-item">
+  <a data-wf--services-card--variant="base" href={`/services/${service.id}`} class="u-link cc-services-cms w-inline-block">
+    <div class="image-wrapper cc-services-logo"><img width="37" src={icon} alt="" loading="lazy" class="image cc-services-icon"></div>
+    <div class="card-conten-wrapper">
+      <div class="title-wrapper cc-top-80">
+        <h3 class="text-h5">{title}</h3>
+      </div>
+      <div class="text-wrapper cc-top-20">
+        <p class="text-lg cc-u-text-muted">{summary}</p>
+      </div>
+    </div>
+    <div class="bottom-text-wrapp">
+      <div class="cta-wrapper-price cc-services">
+        <div class="text-xs-bigger cc-u-text-accent">{price}</div>
+      </div>
+      <div class="cta-wrapper-price cc-services">
+        <div class="text-xs cc-u-text-accent">View details</div>
+        <div class="services-icon mobile-none w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img">
+            <path d="M20.0001 11.9998H4.00012" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M15.0003 17C15.0003 17 20.0002 13.3176 20.0002 12C20.0002 10.6824 15.0002 7 15.0002 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg></div>
+      </div>
+    </div>
+  </a>
+  {image === 'hidden' && <img src={thumbnail} loading="lazy" width="729" height="420" alt="" class="services-img cc-hide">}
+  {image === 'wrapped' && <div class="image-wrapper cc-services"><img width="729" height="420" alt="" src={thumbnail} loading="lazy" class="services-img"></div>}
+</div>

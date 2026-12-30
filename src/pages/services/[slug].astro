@@ -1,140 +1,97 @@
 ---
-import Base from '../layouts/Base.astro';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import { render, type CollectionEntry } from 'astro:content';
+import { ordered } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const services = await ordered('services');
+  return services.map((service) => ({ params: { slug: service.id }, props: { service, services } }));
+}
+
+interface Props { service: CollectionEntry<'services'>; services: CollectionEntry<'services'>[] }
+const { service, services } = Astro.props;
+const { title, summary, image } = service.data;
+const { Content } = await render(service);
+const related = services.filter((s) => s.id !== service.id).slice(0, 3);
 ---
-<Base title=" | Aurelia Dental" wfPage="69e60719e4afd646ee26a12d">
+<Base title={`${title} in Antalya | Professional Dental Solutions`} description={summary} ogImage={image} wfPage="69e60719e4afd646ee26a12b">
   <div class="page">
     <Nav />
     <div class="main">
       <section class="section">
-        <div class="container cc-sm">
-          <div class="grid-cols cc-dentist-cms">
-            <div class="image-wrapper cc-overflow-hide"><img src="/images/Dentist.webp" loading="eager" width="600" height="640" alt="" data-about-image="" class="image cc-dentist w-dyn-bind-empty"></div>
-            <div class="header-col cc-dentist-right">
-              <div data-about-button="" class="text-wrapper cc-horizontal cc-team">
-                <div class="text-wrapper cc-dentist">
-                  <div class="text-sm w-dyn-bind-empty"></div>
-                </div>
-                <div class="text-wrapper cc-dentist">
-                  <div class="text-sm w-dyn-bind-empty"></div>
-                </div>
-              </div>
-              <div class="title-wrapper cc-top-16">
-                <h1 data-heading="about" class="text-h2 w-dyn-bind-empty"></h1>
-              </div>
-              <div data-about-button="" class="image-wrapper cc-gap-32 cc-top-24">
-                <a href="#" class="u-link cc-dentist w-inline-block">
-                  <div class="icon cc-sm w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 16 16" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
-                      <g clip-path="url(#clip0_12068_6115)">
-                        <path d="M8.00033 0.400391C-1.42239 0.676391 -2.38335 13.8985 6.80673 15.6004H9.19393C18.3861 13.8969 17.421 0.675431 8.00033 0.400391Z" fill="#0D1B15"></path>
-                        <path d="M9.19407 10.2567H10.9741L11.3128 8.04644H9.19407V6.61204C9.19407 6.0074 9.49007 5.41796 10.439 5.41796H11.4024V3.5362C9.33935 3.16452 6.86079 3.27764 6.80687 6.3618V8.04644H4.86719V10.2567H6.80687V15.6H9.19407V10.2567Z" fill="#F1F1F1"></path>
-                      </g>
-                      <defs>
-                        <clippath id="clip0_12068_6115">
-                          <rect width="16" height="16" fill="white"></rect>
-                        </clippath>
-                      </defs>
-                    </svg></div>
-                </a>
-                <a href="#" class="u-link cc-dentist w-inline-block">
-                  <div class="icon cc-sm w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 16 16" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
-                      <g clip-path="url(#clip0_12068_6120)">
-                        <path d="M13.8182 0H2.18182C0.976833 0 0 0.976833 0 2.18182V13.8182C0 15.0232 0.976833 16 2.18182 16H13.8182C15.0232 16 16 15.0232 16 13.8182V2.18182C16 0.976833 15.0232 0 13.8182 0Z" fill="#0D1B15"></path>
-                        <path d="M5.76341 4.36364C5.76341 4.63334 5.68343 4.89698 5.53359 5.12123C5.38375 5.34548 5.17078 5.52026 4.92161 5.62347C4.67244 5.72668 4.39826 5.75369 4.13374 5.70107C3.86922 5.64845 3.62624 5.51858 3.43553 5.32787C3.24483 5.13717 3.11495 4.89419 3.06234 4.62967C3.00972 4.36515 3.03672 4.09097 3.13993 3.8418C3.24314 3.59262 3.41793 3.37965 3.64217 3.22981C3.86642 3.07998 4.13007 3 4.39977 3C4.76143 3 5.10828 3.14367 5.36401 3.3994C5.61974 3.65513 5.76341 4.00198 5.76341 4.36364ZM5.45432 6.63636V12.6609C5.45456 12.7054 5.44601 12.7494 5.42917 12.7905C5.41232 12.8317 5.38752 12.8691 5.35618 12.9006C5.32483 12.9321 5.28757 12.9571 5.24653 12.9742C5.20549 12.9912 5.16149 13 5.11704 13H3.67977C3.63533 13.0001 3.5913 12.9915 3.55021 12.9745C3.50913 12.9575 3.4718 12.9326 3.44037 12.9012C3.40894 12.8698 3.38404 12.8325 3.36709 12.7914C3.35013 12.7503 3.34147 12.7063 3.34159 12.6618V6.63636C3.34159 6.54667 3.37722 6.46065 3.44064 6.39723C3.50406 6.33381 3.59008 6.29818 3.67977 6.29818H5.11704C5.20658 6.29842 5.29236 6.33416 5.35559 6.39755C5.41881 6.46095 5.45432 6.54683 5.45432 6.63636ZM12.967 9.77273V12.6891C12.9672 12.73 12.9592 12.7704 12.9436 12.8082C12.928 12.846 12.9051 12.8803 12.8762 12.9092C12.8474 12.9381 12.813 12.961 12.7753 12.9766C12.7375 12.9922 12.697 13.0001 12.6561 13H11.1107C11.0698 13.0001 11.0293 12.9922 10.9916 12.9766C10.9538 12.961 10.9195 12.9381 10.8906 12.9092C10.8617 12.8803 10.8388 12.846 10.8232 12.8082C10.8076 12.7704 10.7997 12.73 10.7998 12.6891V9.86273C10.7998 9.44091 10.9234 8.01545 9.69704 8.01545C8.74704 8.01545 8.55341 8.99091 8.51522 9.42909V12.6891C8.51523 12.7708 8.4831 12.8492 8.42577 12.9073C8.36845 12.9655 8.29053 12.9988 8.20886 13H6.71613C6.67535 13 6.63496 12.992 6.59729 12.9763C6.55962 12.9607 6.52541 12.9378 6.49661 12.9089C6.46781 12.88 6.44499 12.8457 6.42947 12.808C6.41394 12.7703 6.40601 12.7299 6.40613 12.6891V6.61C6.40601 6.56921 6.41394 6.52881 6.42947 6.49109C6.44499 6.45337 6.46781 6.41909 6.49661 6.39021C6.52541 6.36133 6.55962 6.33841 6.59729 6.32277C6.63496 6.30714 6.67535 6.29909 6.71613 6.29909H8.20886C8.29132 6.29909 8.3704 6.33185 8.42871 6.39015C8.48701 6.44846 8.51977 6.52754 8.51977 6.61V7.13545C8.8725 6.60636 9.39522 6.19818 10.5107 6.19818C12.9816 6.19818 12.967 8.50545 12.967 9.77273Z" fill="white"></path>
-                      </g>
-                      <defs>
-                        <clippath id="clip0_12068_6120">
-                          <rect width="16" height="16" fill="white"></rect>
-                        </clippath>
-                      </defs>
-                    </svg></div>
-                </a>
-                <a href="#" class="u-link cc-dentist w-inline-block">
-                  <div class="icon cc-sm w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 16 16" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
-                      <path d="M7.99904 5.55469C6.64971 5.55469 5.55371 6.65069 5.55371 8.00002C5.55371 9.34935 6.64971 10.448 7.99904 10.448C9.34838 10.448 10.447 9.34935 10.447 8.00002C10.447 6.65069 9.34838 5.55469 7.99904 5.55469Z" fill="currentColor"></path>
-                      <path d="M11.6903 1.33301H4.30901C2.66901 1.33301 1.33301 2.66901 1.33301 4.30901V11.6903C1.33301 13.333 2.66901 14.6663 4.30901 14.6663H11.6903C13.333 14.6663 14.6663 13.333 14.6663 11.6903V4.30901C14.6663 2.66901 13.333 1.33301 11.6903 1.33301ZM7.99967 12.3197C5.61834 12.3197 3.67967 10.381 3.67967 7.99967C3.67967 5.61834 5.61834 3.68234 7.99967 3.68234C10.381 3.68234 12.3197 5.61834 12.3197 7.99967C12.3197 10.381 10.381 12.3197 7.99967 12.3197ZM12.4103 4.46634C11.9063 4.46634 11.4957 4.05834 11.4957 3.55434C11.4957 3.05034 11.9063 2.63967 12.4103 2.63967C12.9143 2.63967 13.325 3.05034 13.325 3.55434C13.325 4.05834 12.9143 4.46634 12.4103 4.46634Z" fill="currentColor"></path>
-                    </svg></div>
-                </a>
-              </div>
-              <div data-about-image="" class="dentist-info cc-40">
-                <div class="dentist-info-card cc-border-bottom">
-                  <div class="text-md cc-u-text">Location</div>
-                  <div class="text-sm w-dyn-bind-empty"></div>
-                  <a href="/contact-us" class="u-link cc-dentist-single w-inline-block">
-                    <div>Open on Google Maps</div>
-                    <div class="icon w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 25" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
-                        <path d="M20 12.5H4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                        <path d="M15.0001 17.5C15.0001 17.5 20 13.8176 20 12.5C20 11.1824 15 7.5 15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                      </svg></div>
-                  </a>
-                  <link rel="prefetch" href="/contact-us">
-                </div>
-                <div class="dentist-info-card cc-border-bottom">
-                  <div class="text-md cc-u-text">Contact us</div>
-                  <div class="text-sm cc-font-weight-500">Phone number</div>
-                  <a href="tel:(480)555--199" class="u-link cc-dentist-single w-inline-block">
-                    <div class="text-sm w-dyn-bind-empty"></div>
-                  </a>
-                </div>
-                <div class="dentist-info-card">
-                  <div class="text-sm w-dyn-bind-empty"></div>
-                </div>
-                <div class="dentist-info-card">
-                  <div class="text-sm cc-font-weight-500">Email address</div>
-                  <a href="mailto:contact@airdent-com" class="u-link cc-dentist-single w-inline-block">
-                    <div class="text-sm w-dyn-bind-empty"></div>
-                  </a>
+        <div class="container cc-md">
+          <div class="services-wrapper">
+            <div class="title-wrapper">
+              <h1 data-heading="about" class="text-h1">{title}</h1>
+            </div>
+            <div class="text-wrapper cc-top-20">
+              <p data-text="about" class="text-md">{summary}</p>
+            </div>
+            <div class="image-wrapper cc-48 cc-overflow-hide"><img src={image} loading="eager" width="1216" height="640" alt="" data-about-image="" class="image cc-services"></div>
+            <div class="grid-cols cc-services">
+              <div class="column-left">
+                <div class="text-wrapper">
+                  <div data-richtext="" class="services_richtext w-richtext"><Content /></div>
                 </div>
               </div>
-              <div data-about-button="" class="cta-wrapper-price">
+              <div class="column-right">
+                <div data-about-button="" class="form-wrapper cc-services w-form">
+                  <form id="email-form-3" name="email-form-3" data-name="Email Form 3" method="get" class="form" data-wf-page-id="69e60719e4afd646ee26a12b" data-wf-element-id="e533ee18-eba3-761f-08b8-4fed2f2bb4fc">
+                    <div class="form-group"><label for="name" class="text-field">Full name</label><input class="input-field cc-services w-input" maxlength="256" name="name" data-name="Name" placeholder="Lucas Meier" type="text" id="name" required=""></div>
+                    <div class="form-group"><label for="Phone-Number" class="text-field">Phone number</label><input class="input-field cc-services w-input" maxlength="256" name="name" data-name="Name" placeholder=" +90 242 724 15 92" type="tel" id="Phone-Number" required=""></div>
+                    <div class="form-group"><label for="field" class="text-field">Choose service</label><select id="field" name="field" data-name="Field" required="" class="input-field cc-services cc-select w-select">
+                        {services.map((s) => <option value={s.data.title} selected={s.id === service.id}>{s.data.title}</option>)}
+                      </select></div>
+                    <div class="form-group cc-relative"><label for="date" class="text-field">Schedule a Date </label><input class="input-field cc-services w-input" maxlength="256" name="name" data-name="Name" placeholder="11/7/26" type="text" id="date" required="">
+                      <div class="icon cc-sm cc-absolate w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 16 17" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
+                          <g opacity="0.8" clip-path="url(#clip0_12011_4513)">
+                            <path d="M12.9109 1.73252H12.3141V1.12863C12.3141 0.783594 12.0344 0.503906 11.6894 0.503906C11.3444 0.503906 11.0647 0.783594 11.0647 1.12863V1.73252H4.9353V1.12863C4.9353 0.783594 4.65561 0.503906 4.31058 0.503906C3.96555 0.503906 3.68586 0.783594 3.68586 1.12863V1.73252H3.08909C1.38576 1.73252 0 3.11827 0 4.82158V13.4077C0 15.111 1.38576 16.4968 3.08909 16.4968H12.9109C14.6142 16.4968 16 15.111 16 13.4077V4.82158C16 3.11827 14.6142 1.73252 12.9109 1.73252ZM3.08909 2.98196H3.68586V4.20017C3.68586 4.5452 3.96555 4.82489 4.31058 4.82489C4.65561 4.82489 4.9353 4.5452 4.9353 4.20017V2.98196H11.0647V4.20017C11.0647 4.5452 11.3444 4.82489 11.6894 4.82489C12.0345 4.82489 12.3141 4.5452 12.3141 4.20017V2.98196H12.9109C13.9253 2.98196 14.7506 3.80722 14.7506 4.82158V5.41837H1.24944V4.82158C1.24944 3.80722 2.0747 2.98196 3.08909 2.98196ZM12.9109 15.2473H3.08909C2.0747 15.2473 1.24944 14.4221 1.24944 13.4077V6.66782H14.7506V13.4077C14.7506 14.4221 13.9253 15.2473 12.9109 15.2473ZM5.54962 9.12507C5.54962 9.4701 5.26993 9.74979 4.9249 9.74979H3.69629C3.35126 9.74979 3.07157 9.4701 3.07157 9.12507C3.07157 8.78003 3.35126 8.50035 3.69629 8.50035H4.9249C5.2699 8.50035 5.54962 8.78003 5.54962 9.12507ZM12.9285 9.12507C12.9285 9.4701 12.6488 9.74979 12.3037 9.74979H11.0751C10.7301 9.74979 10.4504 9.4701 10.4504 9.12507C10.4504 8.78003 10.7301 8.50035 11.0751 8.50035H12.3037C12.6487 8.50035 12.9285 8.78003 12.9285 9.12507ZM9.23548 9.12507C9.23548 9.4701 8.95579 9.74979 8.61076 9.74979H7.38215C7.03712 9.74979 6.75743 9.4701 6.75743 9.12507C6.75743 8.78003 7.03712 8.50035 7.38215 8.50035H8.61076C8.95576 8.50035 9.23548 8.78003 9.23548 9.12507ZM5.54962 12.8109C5.54962 13.156 5.26993 13.4356 4.9249 13.4356H3.69629C3.35126 13.4356 3.07157 13.156 3.07157 12.8109C3.07157 12.4659 3.35126 12.1862 3.69629 12.1862H4.9249C5.2699 12.1862 5.54962 12.4659 5.54962 12.8109ZM12.9285 12.8109C12.9285 13.156 12.6488 13.4356 12.3037 13.4356H11.0751C10.7301 13.4356 10.4504 13.156 10.4504 12.8109C10.4504 12.4659 10.7301 12.1862 11.0751 12.1862H12.3037C12.6487 12.1862 12.9285 12.4659 12.9285 12.8109ZM9.23548 12.8109C9.23548 13.156 8.95579 13.4356 8.61076 13.4356H7.38215C7.03712 13.4356 6.75743 13.156 6.75743 12.8109C6.75743 12.4659 7.03712 12.1862 7.38215 12.1862H8.61076C8.95576 12.1862 9.23548 12.4659 9.23548 12.8109Z" fill="#414651"></path>
+                          </g>
+                          <defs>
+                            <clippath id="clip0_12011_4513">
+                              <rect width="16" height="16" fill="white" transform="translate(0 0.5)"></rect>
+                            </clippath>
+                          </defs>
+                        </svg></div>
+                    </div>
+                    <div class="form-group"><label for="field-2" class="text-field">Message (Optional)</label><textarea placeholder="Type your message" maxlength="5000" id="field-2" name="field-2" data-name="Field 2" class="input-field cc-services cc-text-area w-input"></textarea></div><input type="submit" data-wait="Please wait..." class="button w-button" value="Make An Appointment">
+                  </form>
+                  <div class="success-message w-form-done">
+                    <div>Thank you! Your submission has been received!</div>
+                  </div>
+                  <div class="error-message w-form-fail">
+                    <div>Oops! Something went wrong while submitting the form.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="grid-cols">
+            <div class="header-col cc-gap-auto">
+              <div class="title-wrapper">
+                <div data-wf--heading--variant="align-left" style="max-width: 32rem" class="title-wrapper">
+                  <h2 data-heading="scroll" class="custom-element text-h2"><span class="span">The smile you </span><span class="heading">deserve</span></h2>
+                </div>
+              </div>
+              <div data-stagger-fade-in="" class="cta-wrapper-price">
                 <a data-wf--button--variant="parimary" href="/contact-us" class="button w-inline-block">
-                  <div class="button-text">Book An Appointment</div>
+                  <div class="button-text">See More Services</div>
                   <div class="button-box"></div>
                 </a>
                 <link rel="prefetch" href="/contact-us">
               </div>
             </div>
-          </div>
-          <div class="text-wrapper cc-top-80">
-            <div data-richtext="" class="dentist-richtext w-dyn-bind-empty w-richtext"></div>
-          </div>
-        </div>
-      </section>
-      <section class="section cc-u-bg-surface">
-        <div class="container cc-md">
-          <div class="grid-cols">
-            <div data-wf--about-col--variant="horizontal-left-to-right" class="about-col w-variant-f21d2d58-378d-ee66-8ce4-34eb70f04c21">
-              <div class="image-wrapper cc-overflow-hide"><img class="image cc-about w-variant-f21d2d58-378d-ee66-8ce4-34eb70f04c21" src="/images/fellipe-ditadi-I0LtXEpcavU-unsplash.avif" width="Auto" height="Auto" alt="" sizes="(max-width: 2400px) 100vw, 2400px" data-image-scale="" loading="lazy" srcset="/images/fellipe-ditadi-I0LtXEpcavU-unsplash-p-500.avif 500w, /images/fellipe-ditadi-I0LtXEpcavU-unsplash-p-800.avif 800w, /images/fellipe-ditadi-I0LtXEpcavU-unsplash-p-1080.avif 1080w, /images/fellipe-ditadi-I0LtXEpcavU-unsplash-p-1600.avif 1600w, /images/fellipe-ditadi-I0LtXEpcavU-unsplash-p-2000.avif 2000w, /images/fellipe-ditadi-I0LtXEpcavU-unsplash.avif 2400w"></div>
-              <div data-stagger-fade-in="" class="content-col cc-about-col w-variant-f21d2d58-378d-ee66-8ce4-34eb70f04c21">
-                <div class="sub_title w-variant-f21d2d58-378d-ee66-8ce4-34eb70f04c21">
-                  <div class="text-sm cc-u-font-secondary">Our Journey</div>
-                </div>
-                <div class="title-wrapper cc-top-20 w-variant-f21d2d58-378d-ee66-8ce4-34eb70f04c21">
-                  <div data-wf--heading--variant="align-left-small" style="max-width: 44rem" class="title-wrapper">
-                    <h2 data-heading="" class="custom-element text-h2"><span class="span w-variant-c1270b1b-9ff9-06d3-d661-c95efa2acc18">PRECISION DRIVEN BY TECHNOLOGY</span><span class="heading"> </span></h2>
-                  </div>
-                </div>
-                <div class="text-wrapper cc-top-24 w-variant-f21d2d58-378d-ee66-8ce4-34eb70f04c21">
-                  <div data-wf--paragraph--variant="align-left" style="max-width: 40rem" class="text-wrapper">
-                    <p data-text="" class="paragraph text-md">PHILOSOPHY</p>
-                  </div>
-                </div>
-                <div class="content-col cc-gap-32 cc-top-64 w-variant-f21d2d58-378d-ee66-8ce4-34eb70f04c21">
-                  <div class="about-sm-card">
-                    <div class="image-wrapper"><img src="/images/Icon_9.webp" loading="lazy" width="60" height="61" alt="A black and white image of a tooth with a person in it." class="image cc-about-sm"></div>
-                    <div class="text-wrapper cc-gap-16">
-                      <div class="text-lg">Individual Vision</div>
-                      <div class="text-sm">Every smile is a unique signature. I focus on creating results that enhance your natural features and reflect your personality.</div>
-                    </div>
-                  </div>
-                  <div class="about-sm-card">
-                    <div class="image-wrapper"><img src="/images/Icon_4.webp" loading="lazy" width="60" height="61" alt="A hand holding a small group of people." class="image cc-about-sm"></div>
-                    <div class="text-wrapper cc-gap-16">
-                      <div class="text-lg">Stress-Free Approach</div>
-                      <div class="text-sm">Log in to your patient portal for quick appointment scheduling.</div>
-                    </div>
-                  </div>
+            <div class="content-col">
+              <div class="services_collection w-dyn-list">
+                <div data-stagger-fade-in="" role="list" class="services_collection_list cc-3item w-dyn-items">
+                  {related.map((service) => <ServiceCard service={service} />)}
                 </div>
               </div>
             </div>
@@ -317,7 +274,7 @@ import Footer from '../components/Footer.astro';
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">Our clinic in Varna is open Monday through Saturday. For specific hours or to check holiday schedules, please contact us directly—we aim to be as flexible as possible for your convenience.</p>
+                          <p class="text-sm cc-faq">Our clinic in Antalya is open Monday through Saturday. For specific hours or to check holiday schedules, please contact us directly—we aim to be as flexible as possible for your convenience.</p>
                         </div>
                       </div>
                     </div>
@@ -392,7 +349,7 @@ import Footer from '../components/Footer.astro';
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">Absolutely! We assist our international patients with treatment planning, scheduling multiple procedures in one visit, and providing information about clinic navigation in Varna.</p>
+                          <p class="text-sm cc-faq">Absolutely! We assist our international patients with treatment planning, scheduling multiple procedures in one visit, and providing information about clinic navigation in Antalya.</p>
                         </div>
                       </div>
                     </div>

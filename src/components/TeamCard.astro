@@ -1,0 +1,19 @@
+---
+// Compact dentist card (home and about pages)
+import type { CollectionEntry } from 'astro:content';
+interface Props { dentist: CollectionEntry<'dentists'> }
+const { dentist } = Astro.props;
+const { name, role, image } = dentist.data;
+---
+<div role="listitem" class="team-coll-item w-dyn-item">
+  <a data-team="" href={`/dentist/${dentist.id}`} class="u-link cc-team w-inline-block">
+    <div class="image-wrapper cc-overflow-hide"><img data-team-img="" loading="lazy" alt={name} src={image} class="team-image"></div>
+    <div class="title-wrapper cc-top-20">
+      <div class="text-lg">{name}</div>
+    </div>
+    <div class="text-wrapper cc-top-8">
+      <p class="text-sm">{role}</p>
+    </div>
+    <div class="team-bg"></div>
+  </a>
+</div>

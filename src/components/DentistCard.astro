@@ -1,0 +1,31 @@
+---
+// Large dentist card (team page)
+import type { CollectionEntry } from 'astro:content';
+interface Props { dentist: CollectionEntry<'dentists'> }
+const { dentist } = Astro.props;
+const { name, role, image, location } = dentist.data;
+---
+<div role="listitem" class="team-coll-item w-dyn-item">
+  <a href={`/dentist/${dentist.id}`} class="team-card w-inline-block">
+    <div class="column-left cc-gap-24">
+      <div class="image-wrapper cc-dentist"><img src={image} loading="lazy" alt={name} class="dentist-img"></div>
+      <div class="title-wrapper cc-align-left">
+        <div class="title-wrapper">
+          <div class="text-h5">{name}</div>
+        </div>
+        <div class="text-wrapper cc-top-6">
+          <div class="text-md">{role}</div>
+        </div>
+        <div class="text-wrapper cc-dentist-text">
+          <div class="text-sm">Location: </div>
+          <div class="text-sm">{location}</div>
+        </div>
+      </div>
+    </div>
+    <div class="cta-wrapper-price">
+      <div class="dentst-btn">
+        <div>Appointment</div>
+      </div>
+    </div>
+  </a>
+</div>

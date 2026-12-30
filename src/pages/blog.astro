@@ -2,6 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import BlogCard from '../components/BlogCard.astro';
+import { ordered } from '../lib/content';
+const posts = await ordered('posts');
 ---
 <Base title="Journal | Expert Dentists & Implantologists in Antalya" description="Our team at Aurelia Dental combines international expertise with a gentle approach. Trust your smile to the best dental specialists in Antalya. Expertise you can trust." wfPage="69e60719e4afd646ee26a127">
   <div class="page">
@@ -25,20 +28,7 @@ import Footer from '../components/Footer.astro';
             <div class="content-col">
               <div class="blog_collection w-dyn-list">
                 <div data-about-button="" role="list" class="blog_collcetion_list cc-3col w-dyn-items">
-                  <div role="listitem" class="blog_collection_item w-dyn-item">
-                    <a href="#" class="u-link cc-blog-cms w-inline-block">
-                      <div class="image-wrapper cc-overflow-hide"><img loading="lazy" src="https://d3e54v103j8qbb.cloudfront.net/plugins/Basic/assets/placeholder.60f9b1840c.svg" alt="" class="blog-image"></div>
-                      <div class="text-wrapper cc-top-24">
-                        <div class="text-sm"></div>
-                      </div>
-                      <div class="title-wrapper cc-top-8">
-                        <div class="text-h6"></div>
-                      </div>
-                    </a>
-                  </div>
-                </div>
-                <div class="w-dyn-empty">
-                  <div>No items found.</div>
+                  {posts.map((post) => <BlogCard post={post} />)}
                 </div>
               </div>
             </div>
@@ -251,7 +241,7 @@ import Footer from '../components/Footer.astro';
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">Our clinic in Varna is open Monday through Saturday. For specific hours or to check holiday schedules, please contact us directly—we aim to be as flexible as possible for your convenience.</p>
+                          <p class="text-sm cc-faq">Our clinic in Antalya is open Monday through Saturday. For specific hours or to check holiday schedules, please contact us directly—we aim to be as flexible as possible for your convenience.</p>
                         </div>
                       </div>
                     </div>
@@ -326,7 +316,7 @@ import Footer from '../components/Footer.astro';
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">Absolutely! We assist our international patients with treatment planning, scheduling multiple procedures in one visit, and providing information about clinic navigation in Varna.</p>
+                          <p class="text-sm cc-faq">Absolutely! We assist our international patients with treatment planning, scheduling multiple procedures in one visit, and providing information about clinic navigation in Antalya.</p>
                         </div>
                       </div>
                     </div>

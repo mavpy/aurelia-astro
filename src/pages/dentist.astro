@@ -2,6 +2,13 @@
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import DentistCard from '../components/DentistCard.astro';
+import BlogCard from '../components/BlogCard.astro';
+import { ordered } from '../lib/content';
+const services = await ordered('services');
+const dentists = await ordered('dentists');
+const posts = await ordered('posts');
 ---
 <Base title="Meet Our Specialists | Expert Dentists & Implantologists in Antalya" description="Our team at Aurelia Dental combines international expertise with a gentle approach. Trust your smile to the best dental specialists in Antalya. Expertise you can trust." wfPage="69e60719e4afd646ee26a126">
   <div class="page">
@@ -59,33 +66,7 @@ import Footer from '../components/Footer.astro';
             <div class="content-col">
               <div class="team-collection w-dyn-list">
                 <div data-stagger-fade-in="" role="list" class="team-coll-list cc-1col w-dyn-items">
-                  <div role="listitem" class="team-coll-item w-dyn-item">
-                    <a href="#" class="team-card w-inline-block">
-                      <div class="column-left cc-gap-24">
-                        <div class="image-wrapper cc-dentist"><img src="https://d3e54v103j8qbb.cloudfront.net/plugins/Basic/assets/placeholder.60f9b1840c.svg" loading="lazy" alt="" class="dentist-img w-dyn-bind-empty"></div>
-                        <div class="title-wrapper cc-align-left">
-                          <div class="title-wrapper">
-                            <div class="text-h5 w-dyn-bind-empty"></div>
-                          </div>
-                          <div class="text-wrapper cc-top-6">
-                            <div class="text-md w-dyn-bind-empty"></div>
-                          </div>
-                          <div class="text-wrapper cc-dentist-text">
-                            <div class="text-sm">Location: </div>
-                            <div class="text-sm w-dyn-bind-empty"></div>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="cta-wrapper-price">
-                        <div class="dentst-btn">
-                          <div>Appointment</div>
-                        </div>
-                      </div>
-                    </a>
-                  </div>
-                </div>
-                <div class="w-dyn-empty">
-                  <div>No items found.</div>
+                  {dentists.map((dentist) => <DentistCard dentist={dentist} />)}
                 </div>
               </div>
             </div>
@@ -112,34 +93,7 @@ import Footer from '../components/Footer.astro';
             <div class="content-col">
               <div class="services_collection w-dyn-list">
                 <div data-stagger-fade-in="" role="list" class="services_collection_list cc-3item w-dyn-items">
-                  <div role="listitem" class="services_collection_item w-dyn-item">
-                    <a data-wf--services-card--variant="base" href="#" class="u-link cc-services-cms w-inline-block">
-                      <div class="image-wrapper cc-services-logo"><img width="37" src="" alt="" loading="lazy" class="image cc-services-icon"></div>
-                      <div class="card-conten-wrapper">
-                        <div class="title-wrapper cc-top-80">
-                          <h3 class="text-h5"></h3>
-                        </div>
-                        <div class="text-wrapper cc-top-20">
-                          <p class="text-lg cc-u-text-muted"></p>
-                        </div>
-                      </div>
-                      <div class="bottom-text-wrapp">
-                        <div class="cta-wrapper-price cc-services">
-                          <div id="€" class="text-xs-bigger cc-u-text-accent">€</div>
-                        </div>
-                        <div class="cta-wrapper-price cc-services">
-                          <div class="text-xs cc-u-text-accent">View details</div>
-                          <div class="services-icon mobile-none w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 24" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
-                              <path d="M20.0001 11.9998H4.00012" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                              <path d="M15.0003 17C15.0003 17 20.0002 13.3176 20.0002 12C20.0002 10.6824 15.0002 7 15.0002 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                            </svg></div>
-                        </div>
-                      </div>
-                    </a>
-                  </div>
-                </div>
-                <div class="w-dyn-empty">
-                  <div>No items found.</div>
+                  {services.slice(0, 3).map((service) => <ServiceCard service={service} />)}
                 </div>
               </div>
             </div>
@@ -297,7 +251,7 @@ import Footer from '../components/Footer.astro';
                           </svg></div>
                       </div>
                       <div class="text-wrapper cc-top-40">
-                        <p class="text-lg cc-u-text-muted cc-opacity-80">&quot;I was replacing old crowns. The quality of work is impressive—they are indistinguishable from my natural teeth in shape and color. I really appreciate that the clinic sticks to all deadlines. True European quality in Varna.&quot;</p>
+                        <p class="text-lg cc-u-text-muted cc-opacity-80">&quot;I was replacing old crowns. The quality of work is impressive—they are indistinguishable from my natural teeth in shape and color. I really appreciate that the clinic sticks to all deadlines. True European quality in Antalya.&quot;</p>
                       </div>
                       <div class="testimonial_bottom"><img src="/images/getty-images-tiHiSvf2G2s-unsplash.avif" loading="lazy" width="56" height="41" alt="" class="image cc-testimonial-user">
                         <div class="text-wrapper">
@@ -570,7 +524,7 @@ import Footer from '../components/Footer.astro';
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">Our clinic in Varna is open Monday through Saturday. For specific hours or to check holiday schedules, please contact us directly—we aim to be as flexible as possible for your convenience.</p>
+                          <p class="text-sm cc-faq">Our clinic in Antalya is open Monday through Saturday. For specific hours or to check holiday schedules, please contact us directly—we aim to be as flexible as possible for your convenience.</p>
                         </div>
                       </div>
                     </div>
@@ -645,7 +599,7 @@ import Footer from '../components/Footer.astro';
                             </svg></div>
                         </div>
                         <div class="faq-answer">
-                          <p class="text-sm cc-faq">Absolutely! We assist our international patients with treatment planning, scheduling multiple procedures in one visit, and providing information about clinic navigation in Varna.</p>
+                          <p class="text-sm cc-faq">Absolutely! We assist our international patients with treatment planning, scheduling multiple procedures in one visit, and providing information about clinic navigation in Antalya.</p>
                         </div>
                       </div>
                     </div>
@@ -846,20 +800,7 @@ import Footer from '../components/Footer.astro';
             <div class="content-col">
               <div class="blog_collection w-dyn-list">
                 <div data-stagger-fade-in="" role="list" class="blog_collcetion_list w-dyn-items">
-                  <div role="listitem" class="blog_collection_item w-dyn-item">
-                    <a href="#" class="u-link cc-blog-cms w-inline-block">
-                      <div class="image-wrapper cc-overflow-hide"><img loading="lazy" src="https://d3e54v103j8qbb.cloudfront.net/plugins/Basic/assets/placeholder.60f9b1840c.svg" alt="" class="blog-image"></div>
-                      <div class="text-wrapper cc-top-24">
-                        <div class="text-sm"></div>
-                      </div>
-                      <div class="title-wrapper cc-top-8">
-                        <div class="text-h6"></div>
-                      </div>
-                    </a>
-                  </div>
-                </div>
-                <div class="w-dyn-empty">
-                  <div>No items found.</div>
+                  {posts.slice(0, 4).map((post) => <BlogCard post={post} />)}
                 </div>
               </div>
             </div>

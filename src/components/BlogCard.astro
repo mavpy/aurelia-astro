@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { post: CollectionEntry<'posts'> }
+const { post } = Astro.props;
+const { title, readTime, image } = post.data;
+---
+<div role="listitem" class="blog_collection_item w-dyn-item">
+  <a href={`/post/${post.id}`} class="u-link cc-blog-cms w-inline-block">
+    <div class="image-wrapper cc-overflow-hide"><img loading="lazy" src={image} alt="" class="blog-image"></div>
+    <div class="text-wrapper cc-top-24">
+      <div class="text-sm">• {readTime}</div>
+    </div>
+    <div class="title-wrapper cc-top-8">
+      <div class="text-h6">{title}</div>
+    </div>
+  </a>
+</div>

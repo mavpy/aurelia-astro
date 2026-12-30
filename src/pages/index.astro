@@ -2,6 +2,11 @@
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import TeamCard from '../components/TeamCard.astro';
+import { ordered } from '../lib/content';
+const services = await ordered('services');
+const dentists = await ordered('dentists');
 ---
 <Base title="AURELIA DENTAL — Premium Dentistry in Antalya | High-End Dental Care" description="Experience world-class dentistry in Antalya. Aurelia Dental offers expert dental implants, aesthetic veneers, and painless treatments in a boutique environment. Book your visit today." wfPage="69e60719e4afd646ee26a11b" bodyClass="body">
   <Fragment slot="head">
@@ -10,19 +15,19 @@ import Footer from '../components/Footer.astro';
   "@context": "https://schema.org",
   "@type": "Dentist",
   "name": "AURELIA DENTAL",
-  "description": "Fear-free treatment — uncompromising results. World-class implantology and aesthetic dentistry in Varna.",
+  "description": "Fear-free treatment — uncompromising results. World-class implantology and aesthetic dentistry in Antalya.",
   "url": "/",
   "image": "/images/hero_maybe2.avif",
   "logo": {
     "@type": "ImageObject",
     "url": "/images/Frame-15.svg"
   },
-  "telephone": "+359 88 724 1592",
-  "email": "aurelia@gmail.com",
+  "telephone": "+90 242 724 1592",
+  "email": "info@aureliadental.tr",
   "address": {
     "@type": "PostalAddress",
-    "addressLocality": "Varna",
-    "addressCountry": "BG"
+    "addressLocality": "Antalya",
+    "addressCountry": "TR"
   },
   "openingHours": "Mo-Fr 07:00-18:00",
   "priceRange": "€75-€1,250",
@@ -34,7 +39,7 @@ import Footer from '../components/Footer.astro';
   },
   "founder": {
     "@type": "Person",
-    "name": "Dr. Maria Ivanova",
+    "name": "Dr. Elif Demir",
     "jobTitle": "Founder & Lead Implantologist",
     "description": "DDS with 15+ years of experience and over 2,000 patients treated"
   },
@@ -169,34 +174,7 @@ import Footer from '../components/Footer.astro';
             <div class="content-col">
               <div class="services_collection w-dyn-list">
                 <div data-stagger-fade-in="" role="list" class="services_collection_list cc-3item w-dyn-items">
-                  <div role="listitem" class="services_collection_item w-dyn-item">
-                    <a data-wf--services-card--variant="base" href="#" class="u-link cc-services-cms w-inline-block">
-                      <div class="image-wrapper cc-services-logo"><img width="37" src="" alt="" loading="lazy" class="image cc-services-icon"></div>
-                      <div class="card-conten-wrapper">
-                        <div class="title-wrapper cc-top-80">
-                          <h3 class="text-h5"></h3>
-                        </div>
-                        <div class="text-wrapper cc-top-20">
-                          <p class="text-lg cc-u-text-muted"></p>
-                        </div>
-                      </div>
-                      <div class="bottom-text-wrapp">
-                        <div class="cta-wrapper-price cc-services">
-                          <div class="text-xs-bigger cc-u-text-accent"></div>
-                        </div>
-                        <div class="cta-wrapper-price cc-services">
-                          <div class="text-xs cc-u-text-accent">View details</div>
-                          <div class="services-icon mobile-none w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 24 24" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
-                              <path d="M20.0001 11.9998H4.00012" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                              <path d="M15.0003 17C15.0003 17 20.0002 13.3176 20.0002 12C20.0002 10.6824 15.0002 7 15.0002 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                            </svg></div>
-                        </div>
-                      </div>
-                    </a><img src="/images/Services.webp" loading="lazy" width="729" height="420" alt="" class="services-img cc-hide w-dyn-bind-empty">
-                  </div>
-                </div>
-                <div class="w-dyn-empty">
-                  <div>No items found.</div>
+                  {services.map((service) => <ServiceCard service={service} image="hidden" />)}
                 </div>
               </div>
             </div>
@@ -408,21 +386,7 @@ import Footer from '../components/Footer.astro';
             <div class="column-right">
               <div class="team-collection w-dyn-list">
                 <div role="list" class="team-coll-list w-dyn-items">
-                  <div role="listitem" class="team-coll-item w-dyn-item">
-                    <a data-team="" href="#" class="u-link cc-team w-inline-block">
-                      <div class="image-wrapper cc-overflow-hide"><img data-team-img="" loading="lazy" alt="" src="https://d3e54v103j8qbb.cloudfront.net/plugins/Basic/assets/placeholder.60f9b1840c.svg" class="team-image"></div>
-                      <div class="title-wrapper cc-top-20">
-                        <div class="text-lg"></div>
-                      </div>
-                      <div class="text-wrapper cc-top-8">
-                        <p class="text-sm"></p>
-                      </div>
-                      <div class="team-bg"></div>
-                    </a>
-                  </div>
-                </div>
-                <div class="w-dyn-empty">
-                  <div>No items found.</div>
+                  {dentists.slice(0, 6).map((dentist) => <TeamCard dentist={dentist} />)}
                 </div>
               </div>
             </div>
@@ -580,7 +544,7 @@ import Footer from '../components/Footer.astro';
                           </svg></div>
                       </div>
                       <div class="text-wrapper cc-top-40">
-                        <p class="text-lg cc-u-text-muted cc-opacity-80">&quot;I was replacing old crowns. The quality of work is impressive—they are indistinguishable from my natural teeth in shape and color. I really appreciate that the clinic sticks to all deadlines. True European quality in Varna.&quot;</p>
+                        <p class="text-lg cc-u-text-muted cc-opacity-80">&quot;I was replacing old crowns. The quality of work is impressive—they are indistinguishable from my natural teeth in shape and color. I really appreciate that the clinic sticks to all deadlines. True European quality in Antalya.&quot;</p>
                       </div>
                       <div class="testimonial_bottom"><img src="/images/getty-images-tiHiSvf2G2s-unsplash.avif" loading="lazy" width="56" height="41" alt="" class="image cc-testimonial-user">
                         <div class="text-wrapper">
@@ -741,14 +705,11 @@ import Footer from '../components/Footer.astro';
                     <div class="title-wrapper">
                       <div class="grid-cols cc-gap-8">
                         <div class="text-xl cc-u-text-surface">Send us an email</div>
-                        <a href="mailto:contact@reddentcare.com" class="u-link cc-contact-mail w-inline-block">
-                          <div class="text-md cc-u-text-surface">contact@reddentcare.com</div>
+                        <a href="mailto:info@aureliadental.tr" class="u-link cc-contact-mail w-inline-block">
+                          <div class="text-md cc-u-text-surface">info@aureliadental.tr</div>
                           <div class="icon cc-contact w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 7 11" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <path d="M1.1695 10.8789C1.0435 10.8789 0.9445 10.8474 0.8725 10.7844C0.7825 10.7304 0.715 10.6517 0.67 10.5482C0.625 10.4447 0.61375 10.3389 0.63625 10.2309C0.65875 10.1229 0.7105 10.0329 0.7915 9.96091L5.26 5.47891L0.7915 0.996906C0.6745 0.897906 0.625 0.771906 0.643 0.618906C0.643 0.483906 0.6925 0.357906 0.7915 0.240906C0.8995 0.150906 1.03 0.101406 1.183 0.0924063C1.336 0.0834055 1.4575 0.132906 1.5475 0.240906L6.4075 5.10091C6.5155 5.19091 6.5695 5.31466 6.5695 5.47216C6.5695 5.62966 6.5155 5.75791 6.4075 5.85691L1.5475 10.7169C1.4575 10.8249 1.3315 10.8789 1.1695 10.8789Z" fill="currentColor"></path>
                             </svg></div>
-                        </a>
-                        <a href="mailto:Suport.reddentcare@gmail.com" class="u-link cc-contact-mail w-inline-block">
-                          <div class="text-md cc-u-text-surface">Suport.reddentcare@gmail.com</div>
                         </a>
                       </div>
                     </div>
@@ -758,14 +719,11 @@ import Footer from '../components/Footer.astro';
                     <div class="title-wrapper">
                       <div class="grid-cols cc-gap-8">
                         <div class="text-xl cc-u-text-surface">Give us a call</div>
-                        <a href="tel:(414)144-4211" class="u-link cc-contact-mail w-inline-block">
-                          <div class="text-md cc-u-text-surface">(414) 144 - 4211</div>
+                        <a href="tel:+902427241592" class="u-link cc-contact-mail w-inline-block">
+                          <div class="text-md cc-u-text-surface">+90 242 724 1592</div>
                           <div class="icon cc-contact w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 7 11" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
                               <path d="M1.1695 10.8789C1.0435 10.8789 0.9445 10.8474 0.8725 10.7844C0.7825 10.7304 0.715 10.6517 0.67 10.5482C0.625 10.4447 0.61375 10.3389 0.63625 10.2309C0.65875 10.1229 0.7105 10.0329 0.7915 9.96091L5.26 5.47891L0.7915 0.996906C0.6745 0.897906 0.625 0.771906 0.643 0.618906C0.643 0.483906 0.6925 0.357906 0.7915 0.240906C0.8995 0.150906 1.03 0.101406 1.183 0.0924063C1.336 0.0834055 1.4575 0.132906 1.5475 0.240906L6.4075 5.10091C6.5155 5.19091 6.5695 5.31466 6.5695 5.47216C6.5695 5.62966 6.5155 5.75791 6.4075 5.85691L1.5475 10.7169C1.4575 10.8249 1.3315 10.8789 1.1695 10.8789Z" fill="currentColor"></path>
                             </svg></div>
-                        </a>
-                        <a href="tel:(414)144-4211" class="u-link cc-contact-mail w-inline-block">
-                          <div class="text-md cc-u-text-surface">(414) 946 - 4530</div>
                         </a>
                       </div>
                     </div>
